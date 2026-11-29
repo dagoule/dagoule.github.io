@@ -63,8 +63,8 @@ body, .countryside-enter { font-family: var(--reading-type); }
   --art-width: max(100cqw, calc(100cqh * var(--art-ratio)));
   --art-height: max(100cqh, calc(100cqw / var(--art-ratio)));
   --hand-x: calc(100cqw * var(--art-x) + var(--art-width) * (.635 - var(--art-x)));
-  --bubble-x: calc(100cqw * var(--art-x) + var(--art-width) * (.68 - var(--art-x)));
-  --bubble-y: calc(100cqh * var(--art-y) + var(--art-height) * (.49 - var(--art-y)));
+  --bubble-x: calc(100cqw * var(--art-x) + var(--art-width) * (.735 - var(--art-x)));
+  --bubble-y: calc(100cqh * var(--art-y) + var(--art-height) * (.42 - var(--art-y)));
   --bubble-width: min(238px, calc(100cqw - 28px));
   --bubble-inset: calc(var(--bubble-width) / 2 + 14px);
   --bubble-center: clamp(var(--bubble-inset), var(--bubble-x), calc(100cqw - var(--bubble-inset)));
@@ -103,7 +103,8 @@ body, .countryside-enter { font-family: var(--reading-type); }
   left: var(--bubble-center);
   width: var(--bubble-width);
   display: grid;
-  gap: 2px;
+  place-items: center;
+  min-height: 44px;
   padding: 12px 12px 11px;
   border-radius: 22px 22px 22px 8px;
   background: #fffdf0;
@@ -116,7 +117,6 @@ body, .countryside-enter { font-family: var(--reading-type); }
 }
 
 .countryside-enter strong { font-size: clamp(1rem, 3.7vw, 1.22rem); }
-.countryside-enter span { font: 600 .8rem/1.4 var(--sans); color: #49634a; }
 
 .countryside-enter::after {
   content: '';
@@ -222,7 +222,7 @@ body, .countryside-enter { font-family: var(--reading-type); }
 @media (max-aspect-ratio: 4/5) {
   .countryside-entry {
     --bubble-width: min(196px, calc(100cqw - 28px));
-    --bubble-y: calc(100cqh * var(--art-y) + var(--art-height) * (.34 - var(--art-y)));
+    --bubble-y: calc(100cqh * var(--art-y) + var(--art-height) * (.31 - var(--art-y)));
   }
 }
 
