@@ -2,8 +2,7 @@ let language = 'zh';
 try { language = localStorage.getItem('ytl-language') === 'en' ? 'en' : 'zh'; } catch {}
 const app = document.querySelector('#app');
 const choose = (zh, en) => language === 'zh' ? zh : en;
-let disposeScene;
-let renderId = 0;
+
 const projects = [
   {
     id: 'longguan', image: 'longguan', video: 'longguan', videoTitle: ['龙观乡幼儿园双语宣传成片', 'Longguan Kindergarten bilingual film'], label: ['双语影像 · 教育传播', 'BILINGUAL FILM · EDUCATION'],
@@ -93,44 +92,52 @@ const mediaReports = [
 const translated = value => value[language === 'zh' ? 0 : 1];
 const image = (name, alt, extra = '') => `<img src="assets/${name}.webp" alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
 const heading = (label, title, description = '') => `<div class="section-heading"><div><div class="eyebrow">${label}</div><h2>${title}</h2></div>${description ? `<p>${description}</p>` : ''}</div>`;
-function chrome() {
+function chrome(isEntrance) {
   document.documentElement.lang = choose('zh-CN', 'en');
-  document.title = choose('印天乐 · 在真实世界里，做具体的事', 'Yin Tianle · Ideas into real-world practice');
-  document.querySelector('#navigation').innerHTML = [['projects', '项目', 'Projects'], ['about', '关于', 'About'], ['achievements', '成果', 'Work & honors'], ['contact', '联系', 'Contact']].map(([id, zh, en]) => `<a href="#${id}">${choose(zh, en)}</a>`).join('');
-  document.querySelector('#language').innerHTML = choose('EN <span>↗</span>', '中文 <span>↗</span>');
+  document.title = choose('印天乐 · 个人主页', 'Yin Tianle · Portfolio');
+  document.body.classList.toggle('countryside-home', isEntrance);
+  document.querySelector('#language').textContent = choose('EN', '中文');
   document.querySelector('#language').setAttribute('aria-label', choose('Switch to English', '切换为中文'));
-  document.querySelector('#footer').innerHTML = `<span>© 2026 ${choose('印天乐', 'Yin Tianle')} · ${choose('记录行动，也记录成长。', 'A record of work, and of growing.')}</span><span>${choose('独立个人主页 · 非《蜡笔小新》官方网站', 'Independent personal portfolio · Not an official Crayon Shin-chan website')}</span><a href="#home">${choose('回到顶部 ↑', 'Back to top ↑')}</a>`;
+  document.querySelector('#footer').hidden = isEntrance;
+  document.querySelector('#footer').textContent = `© 2026 ${choose('印天乐', 'Yin Tianle')}`;
+  document.querySelector('.skip').textContent = choose('跳过场景，查看个人简介', 'Skip to the portfolio');
 }
-function archiveTemplate() {
-  return `<div class="wrap">
-    <section class="hero" id="home"><div>
-      <div class="eyebrow">A LITTLE WORLD, A REAL JOURNEY</div>
-      <h1>${choose('在真实世界里，<br>做<span style="white-space:nowrap">具体的<em>事。</em></span>', 'Small stories.<br>Real-world<br><em>possibilities.</em>')}</h1>
-      <p class="intro">${choose('你好，我是<strong>印天乐</strong>。<br>英语专业学生，也是乡村故事的记录者与项目实践者。用语言连接彼此，用行动让想法发生。', 'Hello, I’m <strong>Yin Tianle</strong>.<br>An English undergraduate exploring local culture, bilingual storytelling and hands-on projects. Connecting people through language, and ideas through action.')}</p>
-      <div class="hero-actions"><a class="pill" href="#projects">${choose('看看我做过的事', 'Explore my projects')} <span>↗</span></a><a class="text-link" href="#about">${choose('认识我 ↓', 'About me ↓')}</a></div>
-      <div class="hero-foot"><span class="live-dot"></span>${choose('宁波，中国 · 在学习，也在实践', 'NINGBO, CHINA · LEARNING BY DOING')}</div>
-    </div><div><div class="scene-shell" id="scene">
-      <div class="scene-label">MY LITTLE CORNER<span>${choose('从一个喜欢的小世界开始', 'A little world I feel at home in')}</span></div>
-      <div class="scene-fallback" role="status">${choose('正在搭建小世界…', 'Opening a little world…')}</div>
-      <a class="hotspot one" href="#about">${choose('认识我', 'About me')}</a><a class="hotspot two" href="#projects">${choose('项目故事', 'Projects')}</a><a class="hotspot three" href="#achievements">${choose('成长与成果', 'Work & honors')}</a>
-      <div class="scene-bottom"><span>${choose('拖动旋转 · 双指缩放', 'DRAG TO ROTATE · PINCH TO ZOOM')}</span><div class="scene-tools"><button id="reset-scene" aria-label="${choose('重置视角', 'Reset camera')}">↺</button><button id="motion">${choose('暂停动画', 'Pause motion')}</button><a href="#projects">${choose('跳过 ↗', 'Skip ↗')}</a></div></div>
-    </div><div class="scene-note">${choose('交互场景 · 程序化造型初稿', 'INTERACTIVE SCENE · PROCEDURAL MODEL STUDY')}</div></div></section>
-    <div class="intro-strip"><div><h2>${choose('把课堂所学，带进真实现场。', 'From the classroom to the field.')}</h2><p>${choose('宁波财经学院 · 英语本科 · 数字译传卓越班', 'Ningbo University of Finance & Economics · English undergraduate')}</p></div><div><b>3.73 <span style="font-size:13px">/ 5.0</span></b><p>${choose('平均学分绩点 · 截至第六学期', 'GPA · Through semester six')}</p></div><div><b>${choose('专业第二', 'No. 2')}</b><p>${choose('综合测评排名 · 截至第六学期', 'Comprehensive assessment rank · Semester six')}</p></div></div>
-    <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map((project, index) => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${image(project.image, translated(project.name))}<span class="number">0${index + 1}</span><span class="arrow">↗</span></div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div></section>
-    <section class="about-panel" id="about">${image('portrait', choose('印天乐在学生代表大会上发言', 'Yin Tianle speaking at a student congress'), 'class="about-photo"')}<div class="about-copy"><div class="eyebrow">02 / ABOUT ME</div><h2>${choose('语言是起点，<br>行动让连接发生。', 'Language starts a conversation.<br>Action takes it further.')}</h2><p>${choose('我是印天乐，就读于宁波财经学院英语专业。我的兴趣在语言与实际项目的交汇处：用双语影像讲述地方故事，在村庄里做调研，在活动现场协调沟通，也参与品牌从内容到运营的细节。', 'I study English at Ningbo University of Finance & Economics. My interests sit where language meets practice: telling local stories through bilingual film, researching villages, coordinating on site, and contributing to brands through content and operations.')}</p><div class="skills">${[
+function portfolio() {
+  return `<div class="wrap portfolio" id="portfolio">
+    <section class="about-panel" id="about" tabindex="-1">${image('portrait', choose('印天乐在学生代表大会上发言', 'Yin Tianle speaking at a student congress'), 'class="about-photo"')}<div class="about-copy"><div class="eyebrow">ABOUT</div><h2>${choose('个人简介', 'About me')}</h2><p>${choose('我是印天乐，就读于宁波财经学院英语专业。我的兴趣在语言与实际项目的交汇处：用双语影像讲述地方故事，在村庄里做调研，在活动现场协调沟通，也参与品牌从内容到运营的细节。', 'I study English at Ningbo University of Finance & Economics. My interests sit where language meets practice: telling local stories through bilingual film, researching villages, coordinating on site, and contributing to brands through content and operations.')}</p><dl class="profile-facts">
+        <div><dt>${choose('英语本科', 'BA in English')}</dt><dd>${choose('数字译传卓越班','Digital Translation and Communication')}</dd></div>
+        <div><dt>3.73 / 5.0</dt><dd>${choose('平均学分绩点 · 第六学期','GPA · Through semester six')}</dd></div>
+        <div><dt>${choose('专业第二','No. 2 in major')}</dt><dd>${choose('综合测评 · 第六学期','Comprehensive assessment · Semester six')}</dd></div>
+      </dl><div class="skills">${[
       ['双语传播', '英语表达 · 文化语境转译', 'Bilingual communication', 'English · Cultural translation'],
       ['调研与策划', '访谈 · 资源梳理 · 方案组织', 'Research & planning', 'Interviews · Resources · Proposals'],
       ['内容与品牌', '短视频 · 多平台运营 · 文创', 'Content & branding', 'Film · Social platforms · Design'],
       ['组织与协作', '学生工作 · 活动执行 · 现场服务', 'Coordination', 'Student leadership · On-site delivery']
     ].map(([zh, subZh, en, subEn]) => `<div class="skill">${choose(zh, en)}<small>${choose(subZh, subEn)}</small></div>`).join('')}</div></div></section>
-    <section class="section" id="experience">${heading('03 / EXPERIENCE', choose('在不同角色中，积累能力。', 'Experience across different roles.'))}<div class="timeline">${[
+    <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map(project => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${image(project.image, translated(project.name))}</div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div>
+    <div id="experience">${heading('VOLUNTEERING', choose('志愿服务与学生工作', 'Volunteering and student leadership'))}<div class="timeline">${[
       ['2026.04', '亚洲羽毛球锦标赛', 'Badminton Asia Championships', '报名抵离志愿者；服务7天，对接6个国家和地区的57名运动员，获评优秀志愿者。', 'Arrival and registration volunteer: seven days, supporting 57 athletes from six countries and regions. Recognized as an outstanding volunteer.'],
       ['2024.11—2025.11', '中国国际货运产业博览会', 'International Freight Industry Expo', '累计服务14天、112小时，负责一个展位的宣传对接，为20余位参会代表提供中英口译支持。', '14 days and 112 hours of service, supporting a booth’s promotion and providing Chinese–English interpreting for over 20 delegates.'],
       ['2024.07—2024.09', '乡音公益教学实践', 'Xiangyin community teaching', '参与6次公益课程，服务267名学生，完成12小时志愿服务，把语言学习与互动体验带进课堂。', 'Participated in six community classes serving 267 students, with 12 volunteer hours combining language learning and interactive activities.'],
       ['2024—', '校园组织与学生工作', 'Student leadership', '院团委学生副书记、学生助理团团长等经历，参与活动组织、团队协作和学生服务。', 'Experience as a student deputy secretary of the faculty Youth League and student assistant team leader, supporting activities and student services.']
-    ].map(([date, zh, en, subZh, subEn]) => `<div class="timeline-row"><time>${date}</time><h3>${choose(zh, en)}</h3><p>${choose(subZh, subEn)}</p></div>`).join('')}</div></section>
-    <section class="section" id="achievements"><div class="section-heading"><div><div class="eyebrow">04 / WORK & RECOGNITION</div></div></div><div class="tabs" role="tablist" aria-label="${choose('成果类别', 'Achievement categories')}">${[['honors','竞赛荣誉','Honors'],['papers','论文','Papers'],['ip','专利软著','Patents & software'],['media','媒体报道','Media coverage']].map(([id, zh, en], index) => `<button role="tab" id="tab-${id}" aria-controls="records" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-tab="${id}">${choose(zh,en)}</button>`).join('')}</div><div class="records" id="records" role="tabpanel" aria-labelledby="tab-honors" tabindex="0"></div><p class="fine-print" id="records-note"></p></section>
-    <section class="contact" id="contact"><div><div class="eyebrow">LET’S CONNECT</div><h2>${choose('下一段故事，期待与你交流。', 'Let’s start a conversation.')}</h2><p>${choose('关于项目、交流与新的可能，欢迎来信。', 'For projects, conversations and new possibilities.')}</p></div><a class="email" href="mailto:Yintianle2005@outlook.com">Yintianle2005@outlook.com ↗</a></section>
+    ].map(([date, zh, en, subZh, subEn]) => `<div class="timeline-row"><time>${date}</time><h3>${choose(zh, en)}</h3><p>${choose(subZh, subEn)}</p></div>`).join('')}</div></div>
+    </section>
+    <section class="section" id="achievements">
+      ${heading('RECOGNITION', choose('个人荣誉', 'Honors & recognition'))}
+      ${[
+        ['honors', '竞赛荣誉', 'Competition honors'],
+        ['papers', '论文', 'Papers'],
+        ['ip', '专利软著', 'Patents & software copyrights'],
+        ['media', '媒体报道', 'Media coverage']
+      ].map(([type, zh, en]) => `<div class="recognition-group" id="${type}">
+        <h3>${choose(zh, en)}</h3>
+        ${recordCards(type)}
+      </div>`).join('')}
+    </section>
+    <section class="contact" id="contact">
+      <div><div class="eyebrow">CONTACT</div><h2>${choose('联系方式', 'Contact')}</h2></div>
+      <a class="email" href="mailto:Yintianle2005@outlook.com">Yintianle2005@outlook.com</a>
+    </section>
   </div>`;
 }
 const records = {
@@ -169,21 +176,25 @@ const records = {
     {id:'ancient-iot-2024-11',date:'2024.11',zh:'基于物联网的古籍保存智能监控软件',en:'IoT-based Ancient-book Preservation Monitoring Software',subZh:'计算机软件著作权登记证书',subEn:'Computer software copyright certificate',statusZh:'已登记',statusEn:'Registered',original:'assets/ip/ancient-iot-2024-11.pdf'}
   ]
 };
-function showRecords(tab) {
-  const recordsElement=document.querySelector('#records');
-  const folder=tab==='honors'?'awards':tab;
-  const ordered=[...records[tab]].sort((a,b)=>b.date.localeCompare(a.date));
-  const actions = {
-    papers: ['查看扫描件', 'View scanned paper'],
-    media: ['查看报道截图', 'View coverage screenshot']
-  };
-  const action = translated(actions[tab] ?? ['查看证书', 'View certificate']);
-  recordsElement.innerHTML=`<div class="award-grid">${ordered.map(item=>`<article class="award-card"><button class="award-preview" type="button" data-record="${item.id}" data-record-tab="${tab}" aria-label="${action}：${choose(item.zh,item.en)}"><img src="assets/${folder}/${item.id}-thumb.webp" alt="${choose(item.zh,item.en)}" loading="lazy"><span>${action} ↗</span></button><div class="award-copy"><div class="award-meta"><time>${item.date}</time><span class="status">${choose(item.statusZh,item.statusEn)}</span></div><h3>${choose(item.zh,item.en)}</h3><p>${choose(item.subZh,item.subEn)}</p></div></article>`).join('')}</div>`;
-  recordsElement.querySelectorAll('[data-record]').forEach(button=>button.addEventListener('click',()=>openRecord(button.dataset.recordTab,button.dataset.record)));
-  const notes={media:['报道按日期由近到远排列，点击缩略图查看截图。','Coverage is ordered newest first. Select a thumbnail to open the screenshot.'],honors:["竞赛荣誉按获奖时间由近到远排列；点击缩略图可查看清晰奖状，部分奖项同时提供 PDF 原件。","Competition honors are ordered newest first. Select a thumbnail for a clear certificate; original PDFs are available for selected awards."],papers:["论文按时间由近到远排列；缩略图展示扫描件首页，点击后可查看并打开完整 PDF。","Papers are ordered newest first. Thumbnails show the first scanned page; open a card to view the complete PDF."],ip:["专利软著按时间由近到远排列；已受理仅表示申请获受理，不等同于专利授权。","Patents and software copyrights are ordered newest first. Accepted patent applications are not presented as granted patents."]};
-  document.querySelector('#records-note').textContent=translated(notes[tab]);
-  document.querySelector('#records').setAttribute('aria-labelledby', `tab-${tab}`);
-  document.querySelectorAll('[data-tab]').forEach(button=>{button.setAttribute('aria-selected', String(button.dataset.tab===tab));button.tabIndex=button.dataset.tab===tab?0:-1;});
+function recordCards(type) {
+  const folder = type === 'honors' ? 'awards' : type;
+  const ordered = [...records[type]].sort((a, b) => b.date.localeCompare(a.date));
+  const action = {
+    honors: choose('查看奖状', 'View certificate'),
+    papers: choose('查看论文扫描件', 'View scanned paper'),
+    ip: choose('查看证书或受理通知书', 'View document'),
+    media: choose('查看报道截图', 'View coverage screenshot')
+  }[type];
+  return `<div class="recognition-grid">${ordered.map(item => `<article class="recognition-card">
+    <button class="recognition-preview" type="button" data-record="${item.id}" data-record-tab="${type}" aria-label="${action} · ${choose(item.zh, item.en)}">
+      <img src="assets/${folder}/${item.id}-thumb.webp" alt="" width="88" height="75" loading="lazy" decoding="async">
+    </button>
+    <div class="recognition-copy">
+      <div class="recognition-meta"><time>${item.date}</time><span>${choose(item.statusZh, item.statusEn)}</span></div>
+      <h4>${choose(item.zh, item.en)}</h4>
+      <p>${choose(item.subZh, item.subEn)}</p>
+    </div>
+  </article>`).join('')}</div>`;
 }
 function openRecord(tab,id){
   const item=records[tab]?.find(entry=>entry.id===id);
@@ -210,95 +221,39 @@ function detail(project) {
   return `<div class="wrap detail"><a class="back-link" href="#projects">← ${choose('返回项目', 'All projects')}</a><div class="detail-header"><div class="eyebrow">0${index+1} / ${translated(project.label)}</div><h1>${translated(project.title)}</h1><p>${translated(project.summary)}</p></div><dl class="detail-meta"><div><dt>${choose('项目', 'PROJECT')}</dt><dd>${translated(project.name)}</dd></div><div><dt>${choose('我的角色', 'MY ROLE')}</dt><dd>${translated(project.role)}</dd></div><div><dt>${choose('时间', 'PERIOD')}</dt><dd>${translated(project.date)}</dd></div></dl>${media}<div class="detail-body"><h2>${choose('从什么问题出发', 'The context')}</h2><p>${translated(project.background)}</p><h2>${choose('我具体做了什么', 'My contribution')}</h2><ul>${translated(project.actions).map(action=>`<li>${action}</li>`).join('')}</ul>${metrics.length?`<div class="metric-row">${metrics.map(([value,zh,en])=>`<div><b>${value}</b><span>${choose(zh,en)}</span></div>`).join('')}</div>`:''}<h2>${choose('成果与佐证', 'Outcomes & evidence')}</h2><p>${translated(project.result)}</p>${project.id==='matou'?`<blockquote class="quote">${choose('“为我们今后推进乡村文化振兴提供了有益的参考。”','“Provided useful reference for future work on rural cultural revitalization.”')}<p class="fine-print">${choose('— 马头村村民委员会致匠薪团队感谢信（节选）','— Village committee letter to the Jiangxin team (translated excerpt)')}</p></blockquote>${image('matou-team',choose('马头村项目团队记录','Matou project team'))}`:''}<h2>${choose('这段经历沉淀的能力', 'What this experience developed')}</h2><p>${translated(project.skills)}</p><div class="tags">${translated(project.tags).map(tag=>`<span>${tag}</span>`).join('')}</div></div><div class="detail-next"><a href="#projects">← ${choose('全部项目', 'All projects')}</a><a href="#project/${nextProject.id}">${choose('下一段实践', 'Next project')} · ${translated(nextProject.name)} ↗</a></div></div>`;
 }
 function entrance() {
-  return `<section class="entrance-screen">
-    <div class="entrance-heading">
-      <div class="entry-kicker">YIN TIANLE · PERSONAL SPACE</div>
-      <p>${choose('推开门，认识真实的我。','Open the door. Discover the work and stories that shaped me.')}</p>
-    </div>
-    <div class="scene-shell exterior-scene" id="scene">
-      <div class="entry-loader" role="status"><span class="entry-loader-mark">YL.</span><span>${choose('正在准备场景','Preparing your visit')}</span><i></i></div>
-      <div class="scene-fallback">${choose('正在打开小世界…','Opening a little world…')}</div>
-      <button class="door-label" id="door-label" aria-label="${choose('点击房门进入室内','Open the front door')}">${choose('进入主页','Enter homepage')} <span>↗</span></button>
-      <div class="scene-bottom">
-        <span>${choose('拖动旋转 · 滚轮或双指缩放 · 点击房门进入','DRAG TO ORBIT · SCROLL OR PINCH TO ZOOM · TAP THE DOOR TO ENTER')}</span>
-        <div class="scene-tools"><button id="reset-scene" aria-label="${choose('重置视角','Reset view')}">↺ <b>${choose('复位','Reset')}</b></button><button id="motion">${choose('暂停动画','Pause motion')}</button></div>
-      </div>
-    </div>
-    <div class="entrance-action">
-      <button class="pill" id="enter-house"><span>${choose('进入屋内','Enter')}</span><i>→</i></button>
-      <p>${choose('点击房门，开启我的个人空间','Tap the front door to enter my personal space')}</p>
-    </div>
-    <div class="entrance-corner"><span>NINGBO · CHINA</span><span>PORTFOLIO · 2026</span></div>
+  return `<section class="countryside-entry" aria-label="${choose('乡野入口', 'Countryside entrance')}">
+    <img class="countryside-art" src="assets/countryside-entrance.webp" fetchpriority="high" alt="${choose('印天乐的卡通形象在乡间小路旁挥手，远处是田野和村庄。','An illustrated Yin Tianle waves beside a path overlooking fields and a village.')}">
+    <a class="countryside-enter" href="#room">${choose('进入主页', 'Enter portfolio')}</a>
   </section>`;
 }
-const roomItems=[
-  ['about','个人介绍','About Me','关于我与能力','Profile & strengths'],
-  ['projects','项目与实习','Projects','重点项目与实践','Projects & internships'],
-  ['achievements','成果与荣誉','Work & Honors','竞赛、论文、专利与软件著作权','Honors, papers, patents & software'],
-  ['contact','联系方式','Contact','邮箱与合作联系','Email & collaboration']
-];
-function interior() {
-  return `<section class="interior-screen"><div class="room-heading"><div class="eyebrow">NOHARA-INSPIRED LIVING ROOM</div><h1>${choose('欢迎来到我的客厅。','Welcome to my living room.')}</h1><p>${choose('点击房间里的物件','Select an object')}</p></div><div id="room-scene" class="room-scene living-room"><div class="scene-fallback" role="status">${choose('正在点亮客厅…','Lighting the living room…')}</div>${roomItems.map(([id,zh,en],index)=>`<a class="room-hotspot" data-object="${id}" href="#${id}"><b>0${index+1}</b><span>${choose(zh,en)}</span></a>`).join('')}</div><nav class="room-accessible" aria-label="${choose('客厅物件导航','Living-room object navigation')}">${roomItems.map(([id,zh,en],index)=>`<a href="#${id}"><b>0${index+1}</b>${choose(zh,en)}</a>`).join('')}</nav><p class="room-footnote">${choose('悬停发现 · 点击进入','HOVER TO DISCOVER · SELECT TO ENTER')}</p></section>`;
-}
-function contentPage(route) {
-  const template=document.createElement('template');template.innerHTML=archiveTemplate();
-  const sections=route==='about'?['about','experience']:route==='papers'?['achievements']:[route];
-  const content=sections.map(id=>template.content.querySelector(`#${id}`)?.outerHTML||'').join('');
-  return `<div class="wrap room-content"><a class="back-link" href="#room">← ${choose('返回屋内','Back to the room')}</a>${content||`<h1>${choose('这页还没找到','Page not found')}</h1>`}</div>`;
-}
-function updateNavigation(route) {
-  const navigation=document.querySelector('#navigation');
-  navigation.innerHTML=route==='home'||!route?`<span class="entry-nav-note">${choose('一个关于我的小世界','A little world of my own')}</span>`:`<a href="${route==='room'?'#home':'#room'}">← ${choose(route==='room'?'走出房屋':'返回屋内',route==='room'?'Go outside':'Back to room')}</a>`;
-  const entry=['','home','room'].includes(route);
-  document.body.classList.toggle('scene-page',entry);
-  document.body.classList.toggle('entrance-page',route===''||route==='home');
-  document.querySelector('#footer').hidden=entry;
-  const skip=document.querySelector('.skip');skip.href='#room';skip.textContent=choose('跳过入场动画，进入屋内','Skip entrance animation and enter the room');
-}
-async function render() {
-  const current = ++renderId;
-  disposeScene?.();
-  disposeScene = undefined;
-  chrome();
+
+function render({ preserveScroll = false } = {}) {
+  const scroll = window.scrollY;
   const route = location.hash.slice(1);
-  const project = route.startsWith('project/') ? projects.find(item=>item.id===route.split('/')[1]) : null;
-  updateNavigation(route);
-  const isEntrance=!route||route==='home';
-  const isRoom=route==='room';
-  app.innerHTML=project?detail(project):isEntrance?entrance():isRoom?interior():contentPage(route);
-  window.scrollTo({top:0,behavior:'instant'});
-  if(project){document.querySelector('.detail .back-link').insertAdjacentHTML('afterend',`<a class="back-link return-room" href="#room">${choose('返回屋内','Back to room')} ↗</a>`);return;}
-  const recordsElement=document.querySelector('#records');
-  if(recordsElement)showRecords(route==='papers'?'papers':'honors');
-  document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>showRecords(button.dataset.tab)));
-  document.querySelector('.tabs')?.addEventListener('keydown',event=>{
-    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-    event.preventDefault();
-    const buttons=[...document.querySelectorAll('[data-tab]')];
-    const position=buttons.indexOf(document.activeElement);
-    const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(position+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
-    showRecords(buttons[next].dataset.tab);buttons[next].focus();
-  });
-  if(!isEntrance&&!isRoom)return;
-  try {
-    const module=await import(isRoom?'./room.js?v=12':'./scene.js?v=15');
-    if(current!==renderId)return;
-    disposeScene=isRoom?module.createRoom(document.querySelector('#room-scene'),language):module.createScene(document.querySelector('#scene'), language);
-    if(isEntrance)document.querySelector('#door-label').onclick=()=>document.querySelector('#enter-house').click();
-  } catch(error) {
-    if(current!==renderId)return;
-    const fallback=document.querySelector('.scene-fallback');
-    if(fallback)fallback.textContent=choose('场景暂不可用，请使用下方按钮浏览。','Scene unavailable. Use the navigation below.');
-    if(isEntrance)document.querySelector('#enter-house').onclick=()=>{location.hash='room';};
-    console.warn('Scene unavailable',error);
+  const isEntrance = route === '' || route === 'home';
+  const project = projects.find(item => route === `project/${item.id}`);
+  const section = ['about', 'projects', 'experience', 'achievements', 'papers', 'contact'].includes(route) ? route : '';
+  document.querySelector('#award-dialog')?.close();
+  chrome(isEntrance);
+  app.innerHTML = project ? detail(project) : isEntrance ? entrance() : portfolio();
+  if (preserveScroll) {
+    window.scrollTo({ top: scroll, behavior: 'instant' });
+  } else if (section) {
+    document.getElementById(section)?.scrollIntoView({ behavior: 'instant' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!isEntrance && !project) document.getElementById('about')?.focus({ preventScroll: true });
   }
 }
-window.addEventListener('hashchange',render);
-document.querySelector('#language').addEventListener('click',()=>{
-  language=language==='zh'?'en':'zh';
-  try {localStorage.setItem('ytl-language',language);} catch {}
-  const scroll=window.scrollY;
-  render();
-  requestAnimationFrame(()=>window.scrollTo({top:scroll,behavior:'instant'}));
+
+app.addEventListener('click', event => {
+  const preview = event.target.closest('button[data-record]');
+  if (preview) openRecord(preview.dataset.recordTab, preview.dataset.record);
+});
+window.addEventListener('hashchange', () => render());
+document.querySelector('#language').addEventListener('click', () => {
+  language = language === 'zh' ? 'en' : 'zh';
+  try { localStorage.setItem('ytl-language', language); } catch {}
+  render({ preserveScroll: true });
 });
 render();
