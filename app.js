@@ -6,7 +6,7 @@ let disposeScene;
 let renderId = 0;
 const projects = [
   {
-    id: 'longguan', image: 'longguan', label: ['双语影像 · 教育传播', 'BILINGUAL FILM · EDUCATION'],
+    id: 'longguan', image: 'longguan', video: 'longguan', videoTitle: ['龙观乡幼儿园双语宣传成片', 'Longguan Kindergarten bilingual film'], label: ['双语影像 · 教育传播', 'BILINGUAL FILM · EDUCATION'],
     title: ['让乡野童声，被更多人听见', 'A village childhood, told in two languages'],
     name: ['龙观乡幼儿园', 'Longguan Kindergarten'],
     summary: ['用双语短视频记录校园教学与生态育人日常，把地方教育的温度，转译为可被理解的故事。', 'A bilingual short film documenting everyday learning and nature-based education, sharing the character of a local kindergarten with a wider audience.'],
@@ -43,8 +43,53 @@ const projects = [
     actions: [['参与搭建小红书、抖音、微信公众号三个平台的宣传矩阵，并参与编写6条视频脚本。', '协同团队发布推广笔记31篇、短视频9条；团队累计浏览量超10万次、短视频播放量超50万次。', '参与夜市运营、游园会及调研接待方案，协助梳理闲置地块与老旧厂房。', '参与“新鲍好物”中秋礼盒包装、故事卡和圆形贴纸三类文创设计。'], ['Helped establish channels on Xiaohongshu, Douyin and WeChat, and contributed to six video scripts.', 'Worked with the team on 31 promotional posts and nine videos; the team reported over 100,000 post views and 500,000 video views.', 'Contributed to market operations, event and reception plans, and research into underused land and buildings.', 'Contributed to Mid-Autumn gift packaging, story cards and round labels for Xinbao products.']],
     result: ['正式实习时间为2026年7月13日至9月13日，实习证明对工作表现给予肯定；此后继续参与项目。传播数据来自本人提供的求职简历，属于团队累计成果，不作为个人独立业绩。', 'The documented internship ran from 13 July to 13 September 2026, followed by continued project participation. Reach figures are cumulative team results reported in my supplied résumé, not individual outcomes.'],
     skills: ['多平台内容运营、品牌表达、活动策划、跨角色沟通与执行。', 'Multi-platform content, brand communication, event planning and collaborative delivery.']
+  },
+  {
+    id: 'yue-opera', image: 'yue-opera', video: 'water-sleeves', videoTitle: ['水袖寄寓，山海知音', 'Water Sleeves, Distant Shores: The Voice of Yue Opera'],
+    label: ['双语影像 · 戏曲传播', 'BILINGUAL FILM · OPERA'],
+    title: ['水袖寄寓，山海知音', 'Water Sleeves, Distant Shores'],
+    name: ['越海越剧团跨文化宣传', 'Yuehai Yue Opera Troupe'],
+    summary: ['用双语短片呈现台州越海越剧团的排练、演出和水袖教学，让海外观众看懂水袖里藏着的情感。', 'A bilingual film introduces international audiences to Yue opera through rehearsals, performances and a hands-on lesson in water sleeves.'],
+    date: ['2024.01 — 2024.03', 'JAN — MAR 2024'],
+    role: ['跨文化双语短视频项目负责人', 'Cross-cultural bilingual short-film lead'],
+    tags: [['越剧', '双语脚本', '跨文化传播'], ['Yue opera', 'Bilingual script', 'Cross-cultural communication']],
+    background: ['水袖动作承载着越剧表演的情绪与节奏。短片从一位摩洛哥留学生观演的视角出发，串联舞台片段、台下交流与动作体验。', 'Water sleeves convey emotion and rhythm in Yue opera. The film follows a Moroccan student from watching the performance to talking with a performer and trying the movements herself.'],
+    actions: [['负责跨文化双语短视频项目，组织排练与演出片段的叙事。', '围绕水袖动作与文化含义组织中英表达，将技艺演示融入故事。'], ['Led the bilingual short-film project and organized rehearsal and performance footage into a narrative.', 'Developed bilingual explanations of the movements and their cultural meaning, using a demonstration as part of the story.']],
+    result: ['项目成果为双语短片《水袖寄寓，山海知音》，可在本页观看。', 'The project produced the bilingual short film Water Sleeves, Distant Shores, available on this page.'],
+    skills: ['双语脚本、戏曲文化转译与影像叙事。', 'Bilingual scriptwriting, interpretation of performing arts and visual storytelling.']
+  },
+  {
+    id: 'wuyou-market', image: 'wuyou-market',
+    label: ['社区市集 · 非遗体验', 'COMMUNITY MARKET · HERITAGE'],
+    title: ['把非遗拓印带到社区市集', 'Bringing heritage rubbing to a community market'],
+    name: ['欢乐海岸社区「五友集市」', 'Wuyou Market at Huanle Hai’an Community'],
+    summary: ['负责非遗拓印摊位，用讲解、示范和动手体验，让居民带着自己的拓印作品回家。', 'I ran a heritage rubbing booth where residents learned the technique and made prints to take home.'],
+    date: ['2026.01 起', 'FROM JAN 2026'],
+    role: ['非遗拓印摊位负责人', 'Heritage rubbing booth lead'],
+    tags: [['社区服务', '非遗拓印', '现场运营'], ['Community service', 'Heritage rubbing', 'On-site operations']],
+    background: ['宁波市鄞州区欢乐海岸社区在迎新春市集中设置非遗体验，邀请居民亲手完成拓印。', 'Huanle Hai’an Community in Yinzhou, Ningbo, offered hands-on heritage rubbing at its Lunar New Year market.'],
+    actions: [['负责拓印摊位的组织与现场运营。', '向居民介绍拓印技艺，示范操作并指导完成作品。'], ['Organized and ran the rubbing booth.', 'Introduced the technique, demonstrated it and guided residents through making their own prints.']],
+    result: ['按简历记录，摊位累计服务居民132人次，指导完成97件拓印作品。', 'My résumé records 132 resident visits to the booth and 97 prints completed with guidance.'],
+    skills: ['社区活动组织、技艺讲解与现场协调。', 'Community event organization, hands-on instruction and on-site coordination.']
   }
 ];
+const mediaReports = [
+  ['2026.09.03', '三下乡网', 'Sanxiaxiang', '匠薪团队', 'Jiangxin Team'],
+  ['2026.08.07', '甬派', 'Yongpai', '匠心传承团队', 'Jiangxin Heritage Team'],
+  ['2026.07.23', '中华网', 'China.com', '匠心传承团队', 'Jiangxin Heritage Team'],
+  ['2026.07.20', '三下乡网', 'Sanxiaxiang', '匠心传承团队', 'Jiangxin Heritage Team'],
+  ['2026.01.30', '甬派', 'Yongpai', '匠薪团队', 'Jiangxin Team'],
+  ['2025.11.15', '鄞响客户端', 'Yinxiang News', '匠薪团队', 'Jiangxin Team'],
+  ['2025.07.03', '中国教育在线', 'China Education Online', '乡音团队', 'Xiangyin Team'],
+  ['2025.07.03', '甬派', 'Yongpai', '乡音团队', 'Xiangyin Team'],
+  ['2025.07.03', '浙江教育', 'Zhejiang Education', '乡音团队', 'Xiangyin Team'],
+  ['2025.07.03', '宁波城事', 'Ningbo City News', '乡音团队', 'Xiangyin Team'],
+  ['2025.07.01', '海曙APP', 'Haishu News', '乡音团队', 'Xiangyin Team'],
+  ['2024.11.14', '光明日报', 'Guangming Daily', '乡音团队', 'Xiangyin Team']
+].map(([date, zh, en, subZh, subEn], index) => ({
+  id: `report-${index + 1}`, date, zh, en, subZh, subEn,
+  statusZh: '团队报道', statusEn: 'Team coverage'
+}));
 const translated = value => value[language === 'zh' ? 0 : 1];
 const image = (name, alt, extra = '') => `<img src="assets/${name}.webp" alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
 const heading = (label, title, description = '') => `<div class="section-heading"><div><div class="eyebrow">${label}</div><h2>${title}</h2></div>${description ? `<p>${description}</p>` : ''}</div>`;
@@ -71,7 +116,7 @@ function archiveTemplate() {
       <div class="scene-bottom"><span>${choose('拖动旋转 · 双指缩放', 'DRAG TO ROTATE · PINCH TO ZOOM')}</span><div class="scene-tools"><button id="reset-scene" aria-label="${choose('重置视角', 'Reset camera')}">↺</button><button id="motion">${choose('暂停动画', 'Pause motion')}</button><a href="#projects">${choose('跳过 ↗', 'Skip ↗')}</a></div></div>
     </div><div class="scene-note">${choose('交互场景 · 程序化造型初稿', 'INTERACTIVE SCENE · PROCEDURAL MODEL STUDY')}</div></div></section>
     <div class="intro-strip"><div><h2>${choose('把课堂所学，带进真实现场。', 'From the classroom to the field.')}</h2><p>${choose('宁波财经学院 · 英语本科 · 数字译传卓越班', 'Ningbo University of Finance & Economics · English undergraduate')}</p></div><div><b>3.73 <span style="font-size:13px">/ 5.0</span></b><p>${choose('平均学分绩点 · 截至第六学期', 'GPA · Through semester six')}</p></div><div><b>${choose('专业第二', 'No. 2')}</b><p>${choose('综合测评排名 · 截至第六学期', 'Comprehensive assessment rank · Semester six')}</p></div></div>
-    <section class="section" id="projects">${heading('01 / SELECTED PROJECTS', choose('三个现场，三段实践。', 'Three places. Three stories.'), choose('不只展示结果，也讲清楚我在其中做了什么。', 'The context, the work, and my part in it.'))}<div class="project-grid">${projects.map((project, index) => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${image(project.image, translated(project.name))}<span class="number">0${index + 1}</span><span class="arrow">↗</span></div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div></section>
+    <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map((project, index) => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${image(project.image, translated(project.name))}<span class="number">0${index + 1}</span><span class="arrow">↗</span></div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div></section>
     <section class="about-panel" id="about">${image('portrait', choose('印天乐在学生代表大会上发言', 'Yin Tianle speaking at a student congress'), 'class="about-photo"')}<div class="about-copy"><div class="eyebrow">02 / ABOUT ME</div><h2>${choose('语言是起点，<br>行动让连接发生。', 'Language starts a conversation.<br>Action takes it further.')}</h2><p>${choose('我是印天乐，就读于宁波财经学院英语专业。我的兴趣在语言与实际项目的交汇处：用双语影像讲述地方故事，在村庄里做调研，在活动现场协调沟通，也参与品牌从内容到运营的细节。', 'I study English at Ningbo University of Finance & Economics. My interests sit where language meets practice: telling local stories through bilingual film, researching villages, coordinating on site, and contributing to brands through content and operations.')}</p><div class="skills">${[
       ['双语传播', '英语表达 · 文化语境转译', 'Bilingual communication', 'English · Cultural translation'],
       ['调研与策划', '访谈 · 资源梳理 · 方案组织', 'Research & planning', 'Interviews · Resources · Proposals'],
@@ -84,11 +129,12 @@ function archiveTemplate() {
       ['2024.07—2024.09', '乡音公益教学实践', 'Xiangyin community teaching', '参与6次公益课程，服务267名学生，完成12小时志愿服务，把语言学习与互动体验带进课堂。', 'Participated in six community classes serving 267 students, with 12 volunteer hours combining language learning and interactive activities.'],
       ['2024—', '校园组织与学生工作', 'Student leadership', '院团委学生副书记、学生助理团团长等经历，参与活动组织、团队协作和学生服务。', 'Experience as a student deputy secretary of the faculty Youth League and student assistant team leader, supporting activities and student services.']
     ].map(([date, zh, en, subZh, subEn]) => `<div class="timeline-row"><time>${date}</time><h3>${choose(zh, en)}</h3><p>${choose(subZh, subEn)}</p></div>`).join('')}</div></section>
-    <section class="section" id="achievements"><div class="section-heading"><div><div class="eyebrow">04 / WORK & RECOGNITION</div></div></div><div class="tabs" role="tablist" aria-label="${choose('成果类别', 'Achievement categories')}">${[['honors','竞赛荣誉','Honors'],['papers','论文','Papers'],['ip','专利软著','Patents & software']].map(([id, zh, en], index) => `<button role="tab" id="tab-${id}" aria-controls="records" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-tab="${id}">${choose(zh,en)}</button>`).join('')}</div><div class="records" id="records" role="tabpanel" aria-labelledby="tab-honors" tabindex="0"></div><p class="fine-print" id="records-note"></p></section>
+    <section class="section" id="achievements"><div class="section-heading"><div><div class="eyebrow">04 / WORK & RECOGNITION</div></div></div><div class="tabs" role="tablist" aria-label="${choose('成果类别', 'Achievement categories')}">${[['honors','竞赛荣誉','Honors'],['papers','论文','Papers'],['ip','专利软著','Patents & software'],['media','媒体报道','Media coverage']].map(([id, zh, en], index) => `<button role="tab" id="tab-${id}" aria-controls="records" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-tab="${id}">${choose(zh,en)}</button>`).join('')}</div><div class="records" id="records" role="tabpanel" aria-labelledby="tab-honors" tabindex="0"></div><p class="fine-print" id="records-note"></p></section>
     <section class="contact" id="contact"><div><div class="eyebrow">LET’S CONNECT</div><h2>${choose('下一段故事，期待与你交流。', 'Let’s start a conversation.')}</h2><p>${choose('关于项目、交流与新的可能，欢迎来信。', 'For projects, conversations and new possibilities.')}</p></div><a class="email" href="mailto:Yintianle2005@outlook.com">Yintianle2005@outlook.com ↗</a></section>
   </div>`;
 }
 const records = {
+  media: mediaReports,
   honors: [
     {id:'lscat-hy-2026-06',date:'2026.06.29',zh:'第十一届浙江省笔译大赛 · 汉译英本科组',en:'11th Zhejiang Translation Competition · Chinese to English',subZh:'省级个人奖项',subEn:'Provincial individual award',statusZh:'二等奖',statusEn:'Second prize',original:'assets/awards/lscat-hy-2026-06.pdf'},
     {id:'lscat-yh-2026-06',date:'2026.06.29',zh:'第十一届浙江省笔译大赛 · 英译汉本科组',en:'11th Zhejiang Translation Competition · English to Chinese',subZh:'省级个人奖项',subEn:'Provincial individual award',statusZh:'三等奖',statusEn:'Third prize',original:'assets/awards/lscat-yh-2026-06.pdf'},
@@ -127,10 +173,14 @@ function showRecords(tab) {
   const recordsElement=document.querySelector('#records');
   const folder=tab==='honors'?'awards':tab;
   const ordered=[...records[tab]].sort((a,b)=>b.date.localeCompare(a.date));
-  const action=tab==='papers'?choose('点击查看扫描件','View scanned paper'):choose('点击查看证书','View certificate');
+  const actions = {
+    papers: ['查看扫描件', 'View scanned paper'],
+    media: ['查看报道截图', 'View coverage screenshot']
+  };
+  const action = translated(actions[tab] ?? ['查看证书', 'View certificate']);
   recordsElement.innerHTML=`<div class="award-grid">${ordered.map(item=>`<article class="award-card"><button class="award-preview" type="button" data-record="${item.id}" data-record-tab="${tab}" aria-label="${action}：${choose(item.zh,item.en)}"><img src="assets/${folder}/${item.id}-thumb.webp" alt="${choose(item.zh,item.en)}" loading="lazy"><span>${action} ↗</span></button><div class="award-copy"><div class="award-meta"><time>${item.date}</time><span class="status">${choose(item.statusZh,item.statusEn)}</span></div><h3>${choose(item.zh,item.en)}</h3><p>${choose(item.subZh,item.subEn)}</p></div></article>`).join('')}</div>`;
   recordsElement.querySelectorAll('[data-record]').forEach(button=>button.addEventListener('click',()=>openRecord(button.dataset.recordTab,button.dataset.record)));
-  const notes={honors:["竞赛荣誉按获奖时间由近到远排列；点击缩略图可查看清晰奖状，部分奖项同时提供 PDF 原件。","Competition honors are ordered newest first. Select a thumbnail for a clear certificate; original PDFs are available for selected awards."],papers:["论文按时间由近到远排列；缩略图展示扫描件首页，点击后可查看并打开完整 PDF。","Papers are ordered newest first. Thumbnails show the first scanned page; open a card to view the complete PDF."],ip:["专利软著按时间由近到远排列；已受理仅表示申请获受理，不等同于专利授权。","Patents and software copyrights are ordered newest first. Accepted patent applications are not presented as granted patents."]};
+  const notes={media:['报道按日期由近到远排列，点击缩略图查看截图。','Coverage is ordered newest first. Select a thumbnail to open the screenshot.'],honors:["竞赛荣誉按获奖时间由近到远排列；点击缩略图可查看清晰奖状，部分奖项同时提供 PDF 原件。","Competition honors are ordered newest first. Select a thumbnail for a clear certificate; original PDFs are available for selected awards."],papers:["论文按时间由近到远排列；缩略图展示扫描件首页，点击后可查看并打开完整 PDF。","Papers are ordered newest first. Thumbnails show the first scanned page; open a card to view the complete PDF."],ip:["专利软著按时间由近到远排列；已受理仅表示申请获受理，不等同于专利授权。","Patents and software copyrights are ordered newest first. Accepted patent applications are not presented as granted patents."]};
   document.querySelector('#records-note').textContent=translated(notes[tab]);
   document.querySelector('#records').setAttribute('aria-labelledby', `tab-${tab}`);
   document.querySelectorAll('[data-tab]').forEach(button=>{button.setAttribute('aria-selected', String(button.dataset.tab===tab));button.tabIndex=button.dataset.tab===tab?0:-1;});
@@ -142,6 +192,7 @@ function openRecord(tab,id){
   document.querySelector('#award-dialog')?.remove();
   const dialog=document.createElement('dialog');
   dialog.id='award-dialog';dialog.className='award-dialog';
+  if (tab === 'media') dialog.classList.add('media-dialog');
   dialog.innerHTML=`<div class="award-dialog-bar"><div><time>${item.date}</time><h2>${choose(item.zh,item.en)}</h2></div><button type="button" class="award-close" aria-label="${choose('关闭','Close')}">×</button></div><img src="assets/${folder}/${item.id}.webp" alt="${choose(item.zh,item.en)}">${item.original?`<a class="award-original" href="${item.original}" target="_blank" rel="noopener">${tab==='papers'?choose('打开完整论文 PDF','Open complete paper PDF'):choose('打开 PDF 原件','Open original PDF')} ↗</a>`:''}`;
   document.body.append(dialog);
   dialog.querySelector('.award-close').addEventListener('click',()=>dialog.close());
@@ -152,7 +203,11 @@ function openRecord(tab,id){
 function detail(project) {
   const index = projects.indexOf(project);
   const metrics = project.id === 'matou' ? [['4','实地调研','Field visits'],['12','走访对象','Interviewees'],['2','文化活化方案','Cultural proposals']] : project.id === 'xinbao' ? [['3','传播平台','Social platforms'],['31','团队推广笔记','Team posts'],['9','团队短视频','Team videos']] : [];
-  return `<div class="wrap detail"><a class="back-link" href="#projects">← ${choose('返回项目', 'All projects')}</a><div class="detail-header"><div class="eyebrow">0${index+1} / ${translated(project.label)}</div><h1>${translated(project.title)}</h1><p>${translated(project.summary)}</p></div><dl class="detail-meta"><div><dt>${choose('项目', 'PROJECT')}</dt><dd>${translated(project.name)}</dd></div><div><dt>${choose('我的角色', 'MY ROLE')}</dt><dd>${translated(project.role)}</dd></div><div><dt>${choose('时间', 'PERIOD')}</dt><dd>${translated(project.date)}</dd></div></dl>${project.id === 'longguan' ? `<video controls playsinline preload="none" poster="assets/longguan.webp" aria-label="${choose('龙观乡幼儿园双语宣传成片','Longguan Kindergarten bilingual film')}"><source src="assets/longguan.mp4" type="video/mp4">${choose('浏览器不支持视频播放。', 'Your browser does not support video playback.')}</video><p class="fine-print">${choose('原作品语言与字幕保持不变，视频不会自动播放。', 'Original audio and subtitles are preserved. Video does not autoplay.')}</p>` : image(project.image,translated(project.name),'class="detail-media"')}<div class="detail-body"><h2>${choose('从什么问题出发', 'The context')}</h2><p>${translated(project.background)}</p><h2>${choose('我具体做了什么', 'My contribution')}</h2><ul>${translated(project.actions).map(action=>`<li>${action}</li>`).join('')}</ul>${metrics.length?`<div class="metric-row">${metrics.map(([value,zh,en])=>`<div><b>${value}</b><span>${choose(zh,en)}</span></div>`).join('')}</div>`:''}<h2>${choose('成果与佐证', 'Outcomes & evidence')}</h2><p>${translated(project.result)}</p>${project.id==='matou'?`<blockquote class="quote">${choose('“为我们今后推进乡村文化振兴提供了有益的参考。”','“Provided useful reference for future work on rural cultural revitalization.”')}<p class="fine-print">${choose('— 马头村村民委员会致匠薪团队感谢信（节选）','— Village committee letter to the Jiangxin team (translated excerpt)')}</p></blockquote>${image('matou-team',choose('马头村项目团队记录','Matou project team'))}`:''}<h2>${choose('这段经历沉淀的能力', 'What this experience developed')}</h2><p>${translated(project.skills)}</p><div class="tags">${translated(project.tags).map(tag=>`<span>${tag}</span>`).join('')}</div></div><div class="detail-next"><a href="#projects">← ${choose('全部项目', 'All projects')}</a><a href="#project/${projects[(index+1)%3].id}">${choose('下一段实践', 'Next project')} · ${translated(projects[(index+1)%3].name)} ↗</a></div></div>`;
+  const nextProject = projects[(index + 1) % projects.length];
+  const media = project.video
+    ? `<video controls playsinline preload="none" poster="assets/${project.image}.webp" aria-label="${translated(project.videoTitle)}"><source src="assets/${project.video}.mp4" type="video/mp4">${choose('浏览器不支持视频播放。', 'Your browser does not support video playback.')}</video>`
+    : image(project.image, translated(project.name), 'class="detail-media"');
+  return `<div class="wrap detail"><a class="back-link" href="#projects">← ${choose('返回项目', 'All projects')}</a><div class="detail-header"><div class="eyebrow">0${index+1} / ${translated(project.label)}</div><h1>${translated(project.title)}</h1><p>${translated(project.summary)}</p></div><dl class="detail-meta"><div><dt>${choose('项目', 'PROJECT')}</dt><dd>${translated(project.name)}</dd></div><div><dt>${choose('我的角色', 'MY ROLE')}</dt><dd>${translated(project.role)}</dd></div><div><dt>${choose('时间', 'PERIOD')}</dt><dd>${translated(project.date)}</dd></div></dl>${media}<div class="detail-body"><h2>${choose('从什么问题出发', 'The context')}</h2><p>${translated(project.background)}</p><h2>${choose('我具体做了什么', 'My contribution')}</h2><ul>${translated(project.actions).map(action=>`<li>${action}</li>`).join('')}</ul>${metrics.length?`<div class="metric-row">${metrics.map(([value,zh,en])=>`<div><b>${value}</b><span>${choose(zh,en)}</span></div>`).join('')}</div>`:''}<h2>${choose('成果与佐证', 'Outcomes & evidence')}</h2><p>${translated(project.result)}</p>${project.id==='matou'?`<blockquote class="quote">${choose('“为我们今后推进乡村文化振兴提供了有益的参考。”','“Provided useful reference for future work on rural cultural revitalization.”')}<p class="fine-print">${choose('— 马头村村民委员会致匠薪团队感谢信（节选）','— Village committee letter to the Jiangxin team (translated excerpt)')}</p></blockquote>${image('matou-team',choose('马头村项目团队记录','Matou project team'))}`:''}<h2>${choose('这段经历沉淀的能力', 'What this experience developed')}</h2><p>${translated(project.skills)}</p><div class="tags">${translated(project.tags).map(tag=>`<span>${tag}</span>`).join('')}</div></div><div class="detail-next"><a href="#projects">← ${choose('全部项目', 'All projects')}</a><a href="#project/${nextProject.id}">${choose('下一段实践', 'Next project')} · ${translated(nextProject.name)} ↗</a></div></div>`;
 }
 function entrance() {
   return `<section class="entrance-screen">
