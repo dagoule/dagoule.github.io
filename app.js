@@ -225,7 +225,10 @@ function detail(project) {
 function entrance() {
   return `<section class="countryside-entry" aria-label="${choose('乡野入口', 'Countryside entrance')}">
     <img class="countryside-art" src="assets/countryside-entrance.webp" fetchpriority="high" alt="${choose('印天乐的卡通形象在乡间小路旁挥手，远处是田野和村庄。','An illustrated Yin Tianle waves beside a path overlooking fields and a village.')}">
-    <a class="countryside-enter" href="#room">${choose('进入主页', 'Enter portfolio')}</a>
+    <a class="countryside-enter" href="#room">
+      <strong>${choose('欢迎来到我的世界', 'Welcome to my world')}</strong>
+      <span>${choose('点这里进来', 'Come on in')}</span>
+    </a>
   </section>`;
 }
 
