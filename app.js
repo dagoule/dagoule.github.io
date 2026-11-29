@@ -74,6 +74,25 @@ const projects = [
     actions: [['参与搭建小红书、抖音、微信公众号三个平台的宣传矩阵，并参与编写6条视频脚本。', '协同团队发布推广笔记<strong>31篇</strong>、短视频<strong>9条</strong>；团队累计浏览量<strong>超10万次</strong>、短视频播放量<strong>超50万次</strong>。', '参与夜市运营、游园会及调研接待方案，协助梳理闲置地块与老旧厂房。', '参与“新鲍好物”中秋礼盒包装、故事卡和圆形贴纸三类文创设计。'], ['Helped establish channels on Xiaohongshu, Douyin and WeChat, and contributed to six video scripts.', 'Worked with the team on <strong>31 promotional posts and nine videos</strong>; the team reported <strong>over 100,000 post views and 500,000 video views</strong>.', 'Contributed to market operations, event and reception plans, and research into underused land and buildings.', 'Contributed to Mid-Autumn gift packaging, story cards and round labels for Xinbao products.']],
     result: ['正式实习时间为2026年7月13日至9月13日，实习证明对工作表现给予肯定；此后继续参与项目。传播数据来自本人提供的求职简历，属于团队累计成果，不作为个人独立业绩。', 'The documented internship ran from 13 July to 13 September 2026, followed by continued project participation. Reach figures are cumulative team results reported in my supplied résumé, not individual outcomes.'],
     skills: ['多平台内容运营、品牌表达、活动策划、跨角色沟通与执行。', 'Multi-platform content, brand communication, event planning and collaborative delivery.']
+  },
+  {
+    id: 'tiaozhai', image: 'tiaozhai',
+    label: ['奉化布龙 · 非遗传承', 'FENGHUA CLOTH DRAGON · HERITAGE'],
+    title: ['龙舞新生：条宅村布龙文化传承', 'A New Life for the Dragon Dance'],
+    name: ['奉化区条宅村布龙文化传承', 'Cloth-Dragon Heritage in Tiaozhai, Fenghua'],
+    summary: ['走访条宅村布龙传承基地，记录布龙工艺与访谈现场，并在“龙舞新生”项目中探索非遗演艺与跨文化传播。', 'Fieldwork at Tiaozhai’s cloth-dragon heritage center documented the craft and informed a project on performance and cross-cultural outreach.'],
+    date: ['2025.11 — 2026.06', 'NOV 2025 — JUN 2026'],
+    role: ['“龙舞新生”项目负责人', 'Project lead, A New Life for the Dragon Dance'],
+    tags: [['非遗调研', '布龙文化', '项目策划'], ['Heritage research', 'Cloth-dragon culture', 'Project planning']],
+    background: ['条宅村的布龙馆和传承基地保留了当地布龙制作和舞龙实践。团队以实地走访为起点，了解这门技艺如何传承，以及如何向更多观众介绍奉化布龙。', 'Tiaozhai’s cloth-dragon museum and heritage center are places where local dragon-making and dance traditions are practiced and passed on. The team visited to explore how the tradition could reach wider audiences.'],
+    actions: [['参与条宅村布龙传承基地调研，与团队访谈陈亮亮老师。', '记录龙具成品、制作环境和传承现场。', '担任“龙舞新生”项目负责人，围绕布龙非遗演艺、品牌运营和跨文化传播整理项目方案。'], ['Visited the Tiaozhai heritage center and joined the team’s interview with Chen Liangliang.', 'Documented finished cloth dragons, the workshop and the field visit.', 'Led project planning for heritage performances, brand development and cross-cultural outreach.']],
+    result: ['形成“龙舞新生”项目计划书，探索奉化布龙演艺与品牌传播的路径。相关美术作品《龙脉》《源·祭》《绸龙起·浙东舞》均已完成版权登记。', 'The team developed a project plan for Fenghua cloth-dragon performances and outreach. Three related artworks have registered copyrights.'],
+    skills: ['实地访谈、非遗记录与文化项目策划。', 'Field interviewing, heritage documentation and cultural project planning.'],
+    photos: [
+      ['tiaozhai-team', '匠薪团队在奉化布龙传承基地合影', 'The Jiangxin team at the Fenghua cloth-dragon heritage center'],
+      ['tiaozhai-interview', '团队与陈亮亮老师交流', 'The team interviews Chen Liangliang']
+    ],
+    related: ['copyright', '查看三项作品版权登记', 'View the three copyright registrations']
   }
 ];
 const mediaReports = [
@@ -126,6 +145,7 @@ function portfolio() {
         ['honors', '竞赛荣誉', 'Competition honors'],
         ['papers', '论文', 'Papers'],
         ['ip', '专利软著', 'Patents & software copyrights'],
+        ['copyright', '作品版权登记', 'Artwork copyright registrations'],
         ['media', '媒体报道', 'Media coverage']
       ].map(([type, zh, en]) => `<div class="recognition-group" id="${type}">
         <h3>${choose(zh, en)}</h3>
@@ -140,6 +160,11 @@ function portfolio() {
 }
 const records = {
   media: mediaReports,
+  copyright: [
+    {id:'eastern-zhejiang',date:'2026.03.27',zh:'绸龙起·浙东舞',en:'Silk Dragon Rising · Eastern Zhejiang Dance',subZh:'美术作品 · 作品登记证书',subEn:'Artwork · Copyright certificate',statusZh:'已登记',statusEn:'Registered',original:'assets/copyright/eastern-zhejiang.pdf'},
+    {id:'dragon-vein',date:'2026.03.05',zh:'龙脉',en:'Dragon Vein',subZh:'美术作品 · 作品登记证书',subEn:'Artwork · Copyright certificate',statusZh:'已登记',statusEn:'Registered',original:'assets/copyright/dragon-vein.pdf'},
+    {id:'origin-ritual',date:'2026.03.05',zh:'源·祭',en:'Origins · Ritual',subZh:'美术作品 · 作品登记证书',subEn:'Artwork · Copyright certificate',statusZh:'已登记',statusEn:'Registered',original:'assets/copyright/origin-ritual.pdf'}
+  ],
   honors: [
     {id:'lscat-hy-2026-06',date:'2026.06.29',zh:'第十一届浙江省笔译大赛 · 汉译英本科组',en:'11th Zhejiang Translation Competition · Chinese to English',subZh:'省级个人奖项',subEn:'Provincial individual award',statusZh:'二等奖',statusEn:'Second prize',original:'assets/awards/lscat-hy-2026-06.pdf'},
     {id:'lscat-yh-2026-06',date:'2026.06.29',zh:'第十一届浙江省笔译大赛 · 英译汉本科组',en:'11th Zhejiang Translation Competition · English to Chinese',subZh:'省级个人奖项',subEn:'Provincial individual award',statusZh:'三等奖',statusEn:'Third prize',original:'assets/awards/lscat-yh-2026-06.pdf'},
@@ -181,6 +206,7 @@ function recordCards(type) {
     honors: choose('查看奖状', 'View certificate'),
     papers: choose('查看论文扫描件', 'View scanned paper'),
     ip: choose('查看证书或受理通知书', 'View document'),
+    copyright: choose('查看作品登记证书', 'View copyright certificate'),
     media: choose('查看报道截图', 'View coverage screenshot')
   }[type];
   return `<div class="recognition-grid">${ordered.map(item => `<article class="recognition-card">
@@ -220,7 +246,18 @@ function detail(project) {
   const media = project.video
     ? `<video controls playsinline preload="none" poster="assets/${project.image}.webp" aria-label="${translated(project.videoTitle)}"><source src="assets/${project.video}.mp4" type="video/mp4">${choose('浏览器不支持视频播放。', 'Your browser does not support video playback.')}</video>`
     : image(project.image, translated(project.name), 'class="detail-media"');
-  return `<div class="wrap detail"><a class="back-link" href="#projects">← ${choose('返回项目', 'All projects')}</a><div class="detail-header"><div class="eyebrow">0${index+1} / ${translated(project.label)}</div><h1>${translated(project.title)}</h1><p>${translated(project.summary)}</p></div><dl class="detail-meta"><div><dt>${choose('项目', 'PROJECT')}</dt><dd>${translated(project.name)}</dd></div><div><dt>${choose('我的角色', 'MY ROLE')}</dt><dd><strong>${translated(project.role)}</strong></dd></div><div><dt>${choose('时间', 'PERIOD')}</dt><dd>${translated(project.date)}</dd></div></dl>${media}<div class="detail-body"><h2>${choose('从什么问题出发', 'The context')}</h2><p>${translated(project.background)}</p><h2>${choose('我具体做了什么', 'My contribution')}</h2><ul>${translated(project.actions).map(action=>`<li>${action}</li>`).join('')}</ul>${metrics.length?`<div class="metric-row">${metrics.map(([value,zh,en])=>`<div><b>${value}</b><span>${choose(zh,en)}</span></div>`).join('')}</div>`:''}<h2>${choose('成果与佐证', 'Outcomes & evidence')}</h2><p>${translated(project.result)}</p>${project.id==='matou'?`<blockquote class="quote">${choose('“为我们今后推进乡村文化振兴提供了有益的参考。”','“Provided useful reference for future work on rural cultural revitalization.”')}<p class="fine-print">${choose('— 马头村村民委员会致匠薪团队感谢信（节选）','— Village committee letter to the Jiangxin team (translated excerpt)')}</p></blockquote>${image('matou-team',choose('马头村项目团队记录','Matou project team'))}`:''}<h2>${choose('这段经历沉淀的能力', 'What this experience developed')}</h2><p>${translated(project.skills)}</p><div class="tags">${translated(project.tags).map(tag=>`<span>${tag}</span>`).join('')}</div></div><div class="detail-next"><a href="#projects">← ${choose('全部项目', 'All projects')}</a><a href="#project/${nextProject.id}">${choose('下一段实践', 'Next project')} · ${translated(nextProject.name)} ↗</a></div></div>`;
+  const photos = project.photos ? `<div class="detail-project-photos">
+    ${project.photos.map(([slug, zh, en]) => `<figure>
+      <a href="assets/${slug}.webp" target="_blank" rel="noopener">
+        ${image(slug, choose(zh, en))}
+      </a>
+      <figcaption>${choose(zh, en)}</figcaption>
+    </figure>`).join('')}
+  </div>` : '';
+  const related = project.related ? `<p><a class="detail-related" href="#${project.related[0]}">
+    ${choose(project.related[1], project.related[2])}
+  </a></p>` : '';
+  return `<div class="wrap detail"><a class="back-link" href="#projects">← ${choose('返回项目', 'All projects')}</a><div class="detail-header"><div class="eyebrow">0${index+1} / ${translated(project.label)}</div><h1>${translated(project.title)}</h1><p>${translated(project.summary)}</p></div><dl class="detail-meta"><div><dt>${choose('项目', 'PROJECT')}</dt><dd>${translated(project.name)}</dd></div><div><dt>${choose('我的角色', 'MY ROLE')}</dt><dd><strong>${translated(project.role)}</strong></dd></div><div><dt>${choose('时间', 'PERIOD')}</dt><dd>${translated(project.date)}</dd></div></dl>${media}<div class="detail-body"><h2>${choose('从什么问题出发', 'The context')}</h2><p>${translated(project.background)}</p><h2>${choose('我具体做了什么', 'My contribution')}</h2><ul>${translated(project.actions).map(action=>`<li>${action}</li>`).join('')}</ul>${metrics.length?`<div class="metric-row">${metrics.map(([value,zh,en])=>`<div><b>${value}</b><span>${choose(zh,en)}</span></div>`).join('')}</div>`:''}<h2>${choose('成果与佐证', 'Outcomes & evidence')}</h2><p>${translated(project.result)}</p>${photos}${related}${project.id==='matou'?`<blockquote class="quote">${choose('“为我们今后推进乡村文化振兴提供了有益的参考。”','“Provided useful reference for future work on rural cultural revitalization.”')}<p class="fine-print">${choose('— 马头村村民委员会致匠薪团队感谢信（节选）','— Village committee letter to the Jiangxin team (translated excerpt)')}</p></blockquote>${image('matou-team',choose('马头村项目团队记录','Matou project team'))}`:''}<h2>${choose('这段经历沉淀的能力', 'What this experience developed')}</h2><p>${translated(project.skills)}</p><div class="tags">${translated(project.tags).map(tag=>`<span>${tag}</span>`).join('')}</div></div><div class="detail-next"><a href="#projects">← ${choose('全部项目', 'All projects')}</a><a href="#project/${nextProject.id}">${choose('下一段实践', 'Next project')} · ${translated(nextProject.name)} ↗</a></div></div>`;
 }
 function entrance() {
   return `<section class="countryside-entry" aria-label="${choose('乡野入口', 'Countryside entrance')}">
@@ -237,7 +274,7 @@ function render({ preserveScroll = false } = {}) {
   const isEntrance = route === '' || route === 'home';
   const project = projects.find(item => route === `project/${item.id}`);
   const section = route === 'experience' ? 'projects' :
-    ['about', 'projects', 'achievements', 'papers', 'contact'].includes(route) ? route : '';
+    ['about', 'projects', 'achievements', 'papers', 'copyright', 'contact'].includes(route) ? route : '';
   document.querySelector('#award-dialog')?.close();
   chrome(isEntrance);
   app.innerHTML = project ? detail(project) : isEntrance ? entrance() : portfolio();
