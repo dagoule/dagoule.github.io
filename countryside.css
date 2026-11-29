@@ -106,7 +106,7 @@ body, .countryside-enter { font-family: var(--reading-type); }
 }
 
 .portfolio { padding-bottom: 54px; }
-.portfolio section, #experience, .recognition-group { scroll-margin-top: 22px; }
+.portfolio section, .recognition-group { scroll-margin-top: 22px; }
 .portfolio .about-panel { margin-top: clamp(28px, 6vw, 76px); background: #edf0e2; }
 .portfolio .eyebrow { margin-bottom: 12px; }
 .portfolio .section-heading h2 { margin-bottom: 0; }
@@ -114,8 +114,6 @@ body, .countryside-enter { font-family: var(--reading-type); }
 .portfolio .project-image { height: auto; aspect-ratio: 4 / 2.65; }
 .portfolio .project-image img { width: 100%; height: 100%; object-fit: cover; }
 .portfolio .project-card h3 { font-weight: 700; }
-.portfolio #experience { padding-top: 40px; }
-.portfolio #experience h2 { font-size: clamp(20px, 3vw, 26px); }
 .portfolio .contact { padding-block: 42px 0; }
 
 .profile-facts {
@@ -167,6 +165,23 @@ body, .countryside-enter { font-family: var(--reading-type); }
 .recognition-copy p, .recognition-meta { margin: 0; font-size: .8rem; line-height: 1.45; color: #536555; }
 .recognition-meta { display: flex; flex-wrap: wrap; gap: 2px 9px; }
 .recognition-meta span { color: var(--green); }
+#honors .recognition-meta {
+  align-items: center;
+  gap: 5px 10px;
+  margin-bottom: 5px;
+}
+.award-rank {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #cbb466;
+  border-radius: 7px;
+  background: #fae8af;
+  color: #553807;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
 
 @media (max-width: 700px) {
   .countryside-entry { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
@@ -240,7 +255,9 @@ body:not(.countryside-home) .language {
 }
 
 .portfolio .about-photo-citrus {
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 1.08;
+  object-fit: cover;
   object-position: center bottom;
   background: radial-gradient(ellipse at 52% 55%, #fffdf0, #e4eed2 75%);
 }
@@ -342,6 +359,6 @@ body:not(.countryside-home) .language {
     background-position: center, left top;
     background-size: cover, 780px auto;
   }
-  .portfolio .about-photo { height: clamp(170px, 57vw, 280px); }
+  .portfolio .about-photo:not(.about-photo-citrus) { height: clamp(170px, 57vw, 280px); }
   .portfolio .contact { align-items: flex-start; }
 }

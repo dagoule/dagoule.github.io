@@ -100,7 +100,7 @@ function chrome(isEntrance) {
   document.documentElement.lang = choose('zh-CN', 'en');
   document.title = choose('印天乐 · 个人主页', 'Yin Tianle · Portfolio');
   document.body.classList.toggle('countryside-home', isEntrance);
-  document.querySelector('#language').textContent = choose('EN', '中文');
+  document.querySelector('#language').textContent = choose('中文', 'EN');
   document.querySelector('#language').setAttribute('aria-label', choose('Switch to English', '切换为中文'));
   document.querySelector('#footer').hidden = isEntrance;
   document.querySelector('#footer').textContent = `© 2026 ${choose('印天乐', 'Yin Tianle')}`;
@@ -119,12 +119,6 @@ function portfolio() {
       ['组织与协作', '学生工作 · 活动执行 · 现场服务', 'Coordination', 'Student leadership · On-site delivery']
     ].map(([zh, subZh, en, subEn]) => `<div class="skill">${choose(zh, en)}<small>${choose(subZh, subEn)}</small></div>`).join('')}</div></div></section>
     <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map(project => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${image(project.image, translated(project.name))}</div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div>
-    <div id="experience">${heading('VOLUNTEERING', choose('志愿服务与学生工作', 'Volunteering and student leadership'))}<div class="timeline">${[
-      ['2026.04', '亚洲羽毛球锦标赛', 'Badminton Asia Championships', '报名抵离志愿者；服务7天，对接6个国家和地区的57名运动员，获评优秀志愿者。', 'Arrival and registration volunteer: seven days, supporting 57 athletes from six countries and regions. Recognized as an outstanding volunteer.'],
-      ['2024.11—2025.11', '中国国际货运产业博览会', 'International Freight Industry Expo', '累计服务14天、112小时，负责一个展位的宣传对接，为20余位参会代表提供中英口译支持。', '14 days and 112 hours of service, supporting a booth’s promotion and providing Chinese–English interpreting for over 20 delegates.'],
-      ['2024.07—2024.09', '乡音公益教学实践', 'Xiangyin community teaching', '参与6次公益课程，服务267名学生，完成12小时志愿服务，把语言学习与互动体验带进课堂。', 'Participated in six community classes serving 267 students, with 12 volunteer hours combining language learning and interactive activities.'],
-      ['2024—', '校园组织与学生工作', 'Student leadership', '院团委学生副书记、学生助理团团长等经历，参与活动组织、团队协作和学生服务。', 'Experience as a student deputy secretary of the faculty Youth League and student assistant team leader, supporting activities and student services.']
-    ].map(([date, zh, en, subZh, subEn]) => `<div class="timeline-row"><time>${date}</time><h3>${choose(zh, en)}</h3><p>${choose(subZh, subEn)}</p></div>`).join('')}</div></div>
     </section>
     <section class="section" id="achievements">
       ${heading('RECOGNITION', choose('个人荣誉', 'Honors & recognition'))}
@@ -194,7 +188,11 @@ function recordCards(type) {
       <img src="assets/${folder}/${item.id}-thumb.webp" alt="" width="88" height="75" loading="lazy" decoding="async">
     </button>
     <div class="recognition-copy">
-      <div class="recognition-meta"><time>${item.date}</time><span>${choose(item.statusZh, item.statusEn)}</span></div>
+      <div class="recognition-meta">
+        ${type === 'honors'
+          ? `<strong class="award-rank">${choose(item.statusZh, item.statusEn)}</strong><time>${item.date}</time>`
+          : `<time>${item.date}</time><span>${choose(item.statusZh, item.statusEn)}</span>`}
+      </div>
       <h4>${choose(item.zh, item.en)}</h4>
       <p>${choose(item.subZh, item.subEn)}</p>
     </div>
@@ -236,7 +234,8 @@ function render({ preserveScroll = false } = {}) {
   const route = location.hash.slice(1);
   const isEntrance = route === '' || route === 'home';
   const project = projects.find(item => route === `project/${item.id}`);
-  const section = ['about', 'projects', 'experience', 'achievements', 'papers', 'contact'].includes(route) ? route : '';
+  const section = route === 'experience' ? 'projects' :
+    ['about', 'projects', 'achievements', 'papers', 'contact'].includes(route) ? route : '';
   document.querySelector('#award-dialog')?.close();
   chrome(isEntrance);
   app.innerHTML = project ? detail(project) : isEntrance ? entrance() : portfolio();
