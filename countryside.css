@@ -144,3 +144,164 @@
 @media (prefers-reduced-motion: reduce) {
   .countryside-enter { transition: none; }
 }
+
+/* Carry the cover's landscape and palette into the reading pages. */
+body:not(.countryside-home) {
+  --green: #294d32;
+  --ink: #233927;
+  --line: #d7e2c6;
+  background: linear-gradient(180deg, #d9edf6 0, #ecf5e2 460px, #fffaf0 960px);
+}
+
+body:not(.countryside-home) .header {
+  border-bottom-color: #87a9a343;
+}
+
+body:not(.countryside-home) .brand-mark {
+  border-radius: 50%;
+}
+
+body:not(.countryside-home) .language {
+  min-height: 44px;
+  min-width: 44px;
+  background: #fffdf0;
+  border-color: #ffffffb3;
+}
+
+.portfolio .about-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: clamp(24px, 4vw, 58px);
+  padding: clamp(20px, 4vw, 48px);
+  padding-top: clamp(112px, 16vw, 212px);
+  margin-top: clamp(18px, 4vw, 48px);
+  background: #f3f7e6;
+  border: 1px solid #ffffffbe;
+  border-radius: 28px 28px 64px 28px;
+  box-shadow: 0 24px 62px #294d3214;
+}
+
+.portfolio .about-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(164px, 20vw, 286px);
+  z-index: -1;
+  background:
+    linear-gradient(180deg, transparent 55%, #f3f7e6),
+    url('assets/countryside-entrance.webp') center top / cover no-repeat;
+}
+
+.portfolio .about-photo {
+  border: 6px solid #fffdf0;
+  border-radius: 20px 20px 44px 20px;
+  box-shadow: 0 12px 32px #294d3224;
+}
+
+.portfolio .about-copy {
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 18px 18px 32px 18px;
+  background: #fffdf2ed;
+}
+
+.portfolio .eyebrow,
+.detail .eyebrow {
+  color: #375f3b;
+  letter-spacing: .14em;
+}
+
+.portfolio .eyebrow::before, .detail .eyebrow::before {
+  width: 18px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 100% 0 100% 0;
+  background: #6b923c;
+  transform: rotate(-16deg);
+}
+
+.portfolio .section-heading,
+.portfolio .recognition-group,
+.portfolio .contact {
+  border-top: 1px solid #d8d6a6;
+}
+
+.portfolio .section-heading {
+  padding-top: 18px;
+}
+
+.portfolio .project-grid {
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.portfolio .project-card {
+  display: block;
+  padding: 12px 12px 19px;
+  border: 1px solid #dce4c8;
+  border-radius: 19px 19px 30px 19px;
+  background: #f6f8e9;
+  box-shadow: 0 8px 24px #294d320b;
+}
+
+.portfolio .project-card:hover {
+  border-color: #98af73;
+  background: #f1f6df;
+}
+
+.portfolio .project-image { border-radius: 12px 12px 22px 12px; }
+.portfolio .project-kicker, .portfolio .project-card h3,
+.portfolio .project-card p, .portfolio .project-card .tags {
+  margin-inline: 5px;
+}
+.portfolio .project-kicker { color: #46693a; }
+.portfolio .tags span, .detail .tags span { background: #edf2db; }
+
+.portfolio .recognition-group {
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #eadbb1;
+  border-radius: 18px 18px 30px 18px;
+  background: #fbf4de;
+}
+.portfolio .recognition-card { background: #fffdf2; }
+.portfolio .recognition-preview { background: #eff4df; }
+
+.portfolio .contact {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: clamp(54px, 8vw, 98px);
+  padding: clamp(26px, 5vw, 56px);
+  border: 1px solid #d5e6c2;
+  border-radius: 20px 20px 38px 20px;
+  background: #edf5dd;
+}
+
+.portfolio .contact::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #edf5dd 10%, #edf5ddfa 50%, #edf5ddbd),
+    url('assets/countryside-entrance.webp') left 36% / cover no-repeat;
+}
+
+.portfolio .email { overflow-wrap: anywhere; }
+.detail-header {
+  padding: clamp(20px, 4vw, 42px);
+  border: 1px solid #ffffffc2;
+  border-radius: 20px 20px 38px 20px;
+  background: #fffdf3e6;
+}
+.detail-header > p { margin-bottom: 0; }
+.detail-media, .detail video { border-radius: 16px; }
+
+@media (max-width: 700px) {
+  .portfolio .about-panel { border-radius: 20px 20px 36px 20px; }
+  .portfolio .about-panel::before {
+    background-position: center, left top;
+    background-size: cover, 780px auto;
+  }
+  .portfolio .about-photo { height: clamp(170px, 57vw, 280px); }
+  .portfolio .contact { align-items: flex-start; }
+}
