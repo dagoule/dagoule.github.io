@@ -137,14 +137,12 @@ body, .countryside-enter { font-family: var(--reading-type); }
 
 .portfolio { padding-bottom: 54px; }
 .portfolio section, .recognition-group { scroll-margin-top: 22px; }
-.portfolio .about-panel { margin-top: clamp(28px, 6vw, 76px); background: #edf0e2; }
 .portfolio .eyebrow { margin-bottom: 12px; }
 .portfolio .section-heading h2 { margin-bottom: 0; }
 .portfolio .about-copy p, .portfolio .project-card p { font-size: 1rem; }
 .portfolio .project-image { height: auto; aspect-ratio: 4 / 2.65; }
 .portfolio .project-image img { width: 100%; height: 100%; object-fit: cover; }
 .portfolio .project-card h3 { font-weight: 700; }
-.portfolio .contact { padding-block: 42px 0; }
 
 .profile-facts {
   display: grid;
@@ -175,7 +173,7 @@ body, .countryside-enter { font-family: var(--reading-type); }
   gap: 14px;
   min-width: 0;
   padding: 12px;
-  background: #fffdf5;
+  background: #f9fdfa;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -185,10 +183,10 @@ body, .countryside-enter { font-family: var(--reading-type); }
   padding: 5px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #edf0e2;
+  background: #e3f0e9;
 }
 
-.recognition-preview:hover { background: #dee7d1; }
+.recognition-preview:hover { background: #d3ead9; }
 .recognition-preview img { width: 78px; height: 69px; object-fit: contain; }
 .recognition-copy { min-width: 0; }
 .recognition-copy h4 { margin: 2px 0; font-size: .95rem; line-height: 1.45; }
@@ -232,10 +230,10 @@ body, .countryside-enter { font-family: var(--reading-type); }
 
 /* Carry the cover's landscape and palette into the reading pages. */
 body:not(.countryside-home) {
-  --green: #294d32;
-  --ink: #233927;
-  --line: #d7e2c6;
-  background: linear-gradient(180deg, #d9edf6 0, #ecf5e2 460px, #fffaf0 960px);
+  --green: #22563c;
+  --ink: #193a32;
+  --line: #b9d8c7;
+  background: linear-gradient(180deg, #d1ebf9 0, #e7f6fb 660px, #e0f1e7 1450px, #d4ebdf 100%);
 }
 
 body:not(.countryside-home) .header {
@@ -249,7 +247,7 @@ body:not(.countryside-home) .brand-mark {
 body:not(.countryside-home) .language {
   min-height: 44px;
   min-width: 44px;
-  background: #fffdf0;
+  background: #f4fcff;
   border-color: #ffffffb3;
 }
 
@@ -261,7 +259,7 @@ body:not(.countryside-home) .language {
   padding: clamp(20px, 4vw, 48px);
   padding-top: clamp(112px, 16vw, 212px);
   margin-top: clamp(18px, 4vw, 48px);
-  background: #f3f7e6;
+  background: #e5f3ed;
   border: 1px solid #ffffffbe;
   border-radius: 28px 28px 64px 28px;
   box-shadow: 0 24px 62px #294d3214;
@@ -274,12 +272,12 @@ body:not(.countryside-home) .language {
   height: clamp(164px, 20vw, 286px);
   z-index: -1;
   background:
-    linear-gradient(180deg, transparent 55%, #f3f7e6),
+    linear-gradient(180deg, transparent 55%, #e5f3ed),
     url('assets/countryside-entrance.webp') center top / cover no-repeat;
 }
 
 .portfolio .about-photo {
-  border: 6px solid #fffdf0;
+  border: 6px solid #f6fcfa;
   border-radius: 20px 20px 44px 20px;
   box-shadow: 0 12px 32px #294d3224;
 }
@@ -287,7 +285,7 @@ body:not(.countryside-home) .language {
 .portfolio .about-copy {
   padding: clamp(16px, 3vw, 32px);
   border-radius: 18px 18px 32px 18px;
-  background: #fffdf2ed;
+  background: #f7fcfaed;
 }
 
 .portfolio .about-photo-citrus {
@@ -295,7 +293,7 @@ body:not(.countryside-home) .language {
   aspect-ratio: 1.08;
   object-fit: cover;
   object-position: center bottom;
-  background: radial-gradient(ellipse at 52% 55%, #fffdf0, #e4eed2 75%);
+  background: radial-gradient(ellipse at 52% 40%, #f2fbec, #bddfc8 88%);
 }
 
 .portfolio .eyebrow,
@@ -313,32 +311,64 @@ body:not(.countryside-home) .language {
   transform: rotate(-16deg);
 }
 
-.portfolio .section-heading,
-.portfolio .recognition-group,
-.portfolio .contact {
-  border-top: 1px solid #d8d6a6;
+.portfolio .section-heading {
+  margin-bottom: clamp(18px, 3vw, 32px);
 }
 
-.portfolio .section-heading {
-  padding-top: 18px;
+.portfolio #projects, .portfolio #achievements {
+  margin-top: clamp(28px, 5vw, 64px);
+  padding: clamp(16px, 3vw, 40px);
+  border: 1px solid #ffffffce;
+  border-radius: clamp(18px, 2.6vw, 34px);
+  box-shadow: 0 14px 50px #244f3f12;
+}
+
+.portfolio #projects {
+  background: linear-gradient(155deg, #f0faf5, #d7ebdf);
+}
+
+.portfolio #achievements {
+  background: linear-gradient(180deg, #ecf8fd, #e2f1ee);
+  overflow: hidden;
+}
+
+.portfolio #achievements::before {
+  content: '';
+  display: block;
+  height: clamp(112px, 21vw, 264px);
+  margin-bottom: clamp(18px, 3vw, 36px);
+  border-radius: clamp(12px, 1.8vw, 24px);
+  background: #9cced1 url('assets/countryside-valley.webp') center 51% / cover no-repeat;
 }
 
 .portfolio .project-grid {
   gap: clamp(16px, 3vw, 32px);
 }
 
+@media (min-width: 900px) {
+  .portfolio .project-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .portfolio .project-card { grid-column: span 2; }
+  .portfolio .project-card:nth-child(-n+2) { grid-column: span 3; }
+}
+
+@media (min-width: 651px) and (max-width: 899px) {
+  .portfolio .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .portfolio .project-card {
   display: block;
   padding: 12px 12px 19px;
-  border: 1px solid #dce4c8;
+  border: 1px solid #c2ded0;
   border-radius: 19px 19px 30px 19px;
-  background: #f6f8e9;
+  background: #fafdfa;
   box-shadow: 0 8px 24px #294d320b;
 }
 
 .portfolio .project-card:hover {
-  border-color: #98af73;
-  background: #f1f6df;
+  border-color: #79a789;
+  background: #ecf8ee;
 }
 
 .portfolio .project-image { border-radius: 12px 12px 22px 12px; }
@@ -347,54 +377,59 @@ body:not(.countryside-home) .language {
   margin-inline: 5px;
 }
 .portfolio .project-kicker { color: #46693a; }
-.portfolio .tags span, .detail .tags span { background: #edf2db; }
+.portfolio .tags span, .detail .tags span { background: #e3f1e9; }
 
 .portfolio .recognition-group {
   padding: clamp(12px, 2vw, 22px);
-  border: 1px solid #eadbb1;
+  border: 1px solid #c4dfd8;
   border-radius: 18px 18px 30px 18px;
-  background: #fbf4de;
+  background: #dcefe8;
 }
-.portfolio .recognition-card { background: #fffdf2; }
-.portfolio .recognition-preview { background: #eff4df; }
+.portfolio .recognition-group:nth-of-type(even) { background: #deeff6; }
 
 .portfolio .contact {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  margin-top: clamp(54px, 8vw, 98px);
-  padding: clamp(26px, 5vw, 56px);
-  border: 1px solid #d5e6c2;
+  display: grid;
+  grid-template-columns: 1fr 1.22fr;
+  grid-template-rows: 1fr auto;
+  gap: 12px clamp(24px, 5vw, 64px);
+  margin-top: clamp(28px, 5vw, 64px);
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid #b7daca;
   border-radius: 20px 20px 38px 20px;
-  background: #edf5dd;
+  background: #e9f6ef;
 }
 
 .portfolio .contact::after {
   content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #edf5dd 10%, #edf5ddfa 50%, #edf5ddbd),
-    url('assets/countryside-entrance.webp') left 36% / cover no-repeat;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: clamp(140px, 16vw, 230px);
+  border-radius: 13px 13px 24px 13px;
+  background: #9cced1 url('assets/countryside-valley.webp') 66% 68% / cover no-repeat;
 }
 
-.portfolio .email { overflow-wrap: anywhere; }
+.portfolio .contact > div { align-self: end; }
+.portfolio .email { justify-self: start; overflow-wrap: anywhere; }
 .detail-header {
   padding: clamp(20px, 4vw, 42px);
   border: 1px solid #ffffffc2;
   border-radius: 20px 20px 38px 20px;
-  background: #fffdf3e6;
+  background: #f5fcfae6;
 }
 .detail-header > p { margin-bottom: 0; }
 .detail-media, .detail video { border-radius: 16px; }
 
 @media (max-width: 700px) {
+  .portfolio { padding-inline: clamp(12px, 4vw, 22px); }
+  .portfolio #projects, .portfolio #achievements { padding-inline: 12px; }
   .portfolio .about-panel { border-radius: 20px 20px 36px 20px; }
   .portfolio .about-panel::before {
     background-position: center, left top;
     background-size: cover, 780px auto;
   }
   .portfolio .about-photo:not(.about-photo-citrus) { height: clamp(170px, 57vw, 280px); }
-  .portfolio .contact { align-items: flex-start; }
+  .portfolio .contact { grid-template-columns: minmax(0, 1fr); }
+  .portfolio .contact::after { grid-column: 1; grid-row: auto; }
 }
