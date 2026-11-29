@@ -5,6 +5,34 @@ const choose = (zh, en) => language === 'zh' ? zh : en;
 
 const projects = [
   {
+    id: 'xinbao', image: 'xinbao-team', video: 'xinbao-team', videoTitle: ['匠心传承团队视频', 'Jiangxin Heritage team video'],
+    label: ['共富工坊 · 品牌运营', 'COMMUNITY ENTERPRISE · BRAND OPERATIONS'],
+    title: ['让村庄的好故事，走进日常生活', 'Bringing a village’s stories into everyday life'],
+    name: ['新鲍村共富工坊', 'Xinbao Village Community Workshop'],
+    summary: ['从茗山夜市的内容运营，到村庄资源调研与“新鲍好物”文创，参与地方品牌从想法到执行的过程。', 'From Mingshan Night Market content to village research and Xinbao product design, contributing to a local brand from planning through execution.'],
+    date: ['2026.07 — 至今', 'JUL 2026 — PRESENT'],
+    role: ['共富工坊项目运营专员', 'Community workshop project operations specialist'],
+    tags: [['内容运营', '品牌策划', '文创设计'], ['Content operations', 'Brand planning', 'Creative design']],
+    background: ['新鲍村共富工坊项目连接夜市经营、村庄品牌与地方资源。我的工作既涉及对外传播，也涉及线下运营方案和村庄资源的梳理。', 'The project connects night-market operations, village branding and local resources. My work spans communication, offline planning and research into village assets.'],
+    actions: [['参与搭建小红书、抖音、微信公众号三个平台的宣传矩阵，并参与编写6条视频脚本。', '协同团队发布推广笔记<strong>31篇</strong>、短视频<strong>9条</strong>；团队累计浏览量<strong>超10万次</strong>、短视频播放量<strong>超50万次</strong>。', '参与夜市运营、游园会及调研接待方案，协助梳理闲置地块与老旧厂房。', '参与“新鲍好物”中秋礼盒包装、故事卡和圆形贴纸三类文创设计。'], ['Helped establish channels on Xiaohongshu, Douyin and WeChat, and contributed to six video scripts.', 'Worked with the team on <strong>31 promotional posts and nine videos</strong>; the team reported <strong>over 100,000 post views and 500,000 video views</strong>.', 'Contributed to market operations, event and reception plans, and research into underused land and buildings.', 'Contributed to Mid-Autumn gift packaging, story cards and round labels for Xinbao products.']],
+    result: ['正式实习时间为2026年7月13日至9月13日，实习证明对工作表现给予肯定；此后继续参与项目。传播数据来自本人提供的求职简历，属于团队累计成果，不作为个人独立业绩。', 'The documented internship ran from 13 July to 13 September 2026, followed by continued project participation. Reach figures are cumulative team results reported in my supplied résumé, not individual outcomes.'],
+    skills: ['多平台内容运营、品牌表达、活动策划、跨角色沟通与执行。', 'Multi-platform content, brand communication, event planning and collaborative delivery.']
+  },
+  {
+
+    id: 'matou', image: 'matou', cover: 'matou-team-cover', label: ['乡村调研 · 文化活化', 'FIELD RESEARCH · LOCAL CULTURE'],
+    title: ['从村民的故事里，寻找文化的新可能', 'Listening first. Reimagining local culture.'],
+    name: ['马头村', 'Matou Village'],
+    summary: ['走访村民与产业负责人，梳理布龙文化和闲置空间，把调研发现转化为具体的文化活化建议。', 'Listening to residents and local businesses, documenting cloth-dragon heritage and underused spaces, and turning field observations into cultural proposals.'],
+    date: ['2026.03 — 2026.04', 'MAR — APR 2026'],
+    role: ['乡村文化升级项目负责人', 'Village cultural-development project lead'],
+    tags: [['实地调研', '资源梳理', '文化策划'], ['Field research', 'Resource mapping', 'Cultural planning']],
+    background: ['马头村的布龙文化承载着地方记忆。项目从村民的真实需求出发，关注文化资源如何与公共空间、参与式活动和乡村发展相连接。', 'Cloth-dragon traditions carry the village’s collective memory. This project starts with residents’ needs and explores connections between local heritage, public space and participatory activities.'],
+    actions: [['开展4次实地调研，走访12位村民及相关负责人。', '梳理6项本地文化资源，盘点3处闲置空间。', '形成1份资源清单与2项文化活化方案，围绕文化展示及互动体验提出项目建议。'], ['Conducted four field visits and interviewed 12 residents and local stakeholders.', 'Mapped six cultural resources and three underused spaces.', 'Developed one resource inventory and two cultural-activation proposals focused on interpretation and participation.']],
+    result: ['马头村村民委员会向匠薪团队出具感谢信，肯定2026年3月25日的走访调研，以及文化资源梳理与活化建议。这是对团队项目的认可，不等同于个人获奖或方案已经落地。', 'The village committee issued a letter of appreciation to the Jiangxin team, recognizing its 25 March 2026 field visit, cultural research and proposals. This recognizes the team’s work; it does not imply an individual award or completed implementation.'],
+    skills: ['访谈沟通、田野调查、文化资源整合与方案策划。', 'Interviewing, field research, cultural resource mapping and proposal development.']
+  },
+  {
     id: 'yue-opera', image: 'yue-opera', video: 'water-sleeves', videoTitle: ['水袖寄寓，山海知音', 'Water Sleeves, Distant Shores: The Voice of Yue Opera'],
     label: ['双语影像 · 戏曲传播', 'BILINGUAL FILM · OPERA'],
     title: ['水袖寄寓，山海知音', 'Water Sleeves, Distant Shores'],
@@ -33,20 +61,6 @@ const projects = [
   },
   {
 
-    id: 'matou', image: 'matou', label: ['乡村调研 · 文化活化', 'FIELD RESEARCH · LOCAL CULTURE'],
-    title: ['从村民的故事里，寻找文化的新可能', 'Listening first. Reimagining local culture.'],
-    name: ['马头村', 'Matou Village'],
-    summary: ['走访村民与产业负责人，梳理布龙文化和闲置空间，把调研发现转化为具体的文化活化建议。', 'Listening to residents and local businesses, documenting cloth-dragon heritage and underused spaces, and turning field observations into cultural proposals.'],
-    date: ['2026.03 — 2026.04', 'MAR — APR 2026'],
-    role: ['乡村文化升级项目负责人', 'Village cultural-development project lead'],
-    tags: [['实地调研', '资源梳理', '文化策划'], ['Field research', 'Resource mapping', 'Cultural planning']],
-    background: ['马头村的布龙文化承载着地方记忆。项目从村民的真实需求出发，关注文化资源如何与公共空间、参与式活动和乡村发展相连接。', 'Cloth-dragon traditions carry the village’s collective memory. This project starts with residents’ needs and explores connections between local heritage, public space and participatory activities.'],
-    actions: [['开展4次实地调研，走访12位村民及相关负责人。', '梳理6项本地文化资源，盘点3处闲置空间。', '形成1份资源清单与2项文化活化方案，围绕文化展示及互动体验提出项目建议。'], ['Conducted four field visits and interviewed 12 residents and local stakeholders.', 'Mapped six cultural resources and three underused spaces.', 'Developed one resource inventory and two cultural-activation proposals focused on interpretation and participation.']],
-    result: ['马头村村民委员会向匠薪团队出具感谢信，肯定2026年3月25日的走访调研，以及文化资源梳理与活化建议。这是对团队项目的认可，不等同于个人获奖或方案已经落地。', 'The village committee issued a letter of appreciation to the Jiangxin team, recognizing its 25 March 2026 field visit, cultural research and proposals. This recognizes the team’s work; it does not imply an individual award or completed implementation.'],
-    skills: ['访谈沟通、田野调查、文化资源整合与方案策划。', 'Interviewing, field research, cultural resource mapping and proposal development.']
-  },
-  {
-
     id: 'wuyou-market', image: 'wuyou-market',
     label: ['社区市集 · 非遗体验', 'COMMUNITY MARKET · HERITAGE'],
     title: ['把非遗拓印带到社区市集', 'Bringing heritage rubbing to a community market'],
@@ -59,21 +73,6 @@ const projects = [
     actions: [['负责拓印摊位的组织与现场运营。', '向居民介绍拓印技艺，示范操作并指导完成作品。'], ['Organized and ran the rubbing booth.', 'Introduced the technique, demonstrated it and guided residents through making their own prints.']],
     result: ['按简历记录，摊位累计服务居民<strong>132人次</strong>，指导完成<strong>97件拓印作品</strong>。', 'My résumé records <strong>132 resident visits</strong> to the booth and <strong>97 prints</strong> completed with guidance.'],
     skills: ['社区活动组织、技艺讲解与现场协调。', 'Community event organization, hands-on instruction and on-site coordination.']
-  },
-  {
-
-    id: 'xinbao', image: 'xinbao-team', video: 'xinbao-team', videoTitle: ['匠心传承团队视频', 'Jiangxin Heritage team video'],
-    label: ['共富工坊 · 品牌运营', 'COMMUNITY ENTERPRISE · BRAND OPERATIONS'],
-    title: ['让村庄的好故事，走进日常生活', 'Bringing a village’s stories into everyday life'],
-    name: ['新鲍村共富工坊', 'Xinbao Village Community Workshop'],
-    summary: ['从茗山夜市的内容运营，到村庄资源调研与“新鲍好物”文创，参与地方品牌从想法到执行的过程。', 'From Mingshan Night Market content to village research and Xinbao product design, contributing to a local brand from planning through execution.'],
-    date: ['2026.07 — 至今', 'JUL 2026 — PRESENT'],
-    role: ['共富工坊项目运营专员', 'Community workshop project operations specialist'],
-    tags: [['内容运营', '品牌策划', '文创设计'], ['Content operations', 'Brand planning', 'Creative design']],
-    background: ['新鲍村共富工坊项目连接夜市经营、村庄品牌与地方资源。我的工作既涉及对外传播，也涉及线下运营方案和村庄资源的梳理。', 'The project connects night-market operations, village branding and local resources. My work spans communication, offline planning and research into village assets.'],
-    actions: [['参与搭建小红书、抖音、微信公众号三个平台的宣传矩阵，并参与编写6条视频脚本。', '协同团队发布推广笔记<strong>31篇</strong>、短视频<strong>9条</strong>；团队累计浏览量<strong>超10万次</strong>、短视频播放量<strong>超50万次</strong>。', '参与夜市运营、游园会及调研接待方案，协助梳理闲置地块与老旧厂房。', '参与“新鲍好物”中秋礼盒包装、故事卡和圆形贴纸三类文创设计。'], ['Helped establish channels on Xiaohongshu, Douyin and WeChat, and contributed to six video scripts.', 'Worked with the team on <strong>31 promotional posts and nine videos</strong>; the team reported <strong>over 100,000 post views and 500,000 video views</strong>.', 'Contributed to market operations, event and reception plans, and research into underused land and buildings.', 'Contributed to Mid-Autumn gift packaging, story cards and round labels for Xinbao products.']],
-    result: ['正式实习时间为2026年7月13日至9月13日，实习证明对工作表现给予肯定；此后继续参与项目。传播数据来自本人提供的求职简历，属于团队累计成果，不作为个人独立业绩。', 'The documented internship ran from 13 July to 13 September 2026, followed by continued project participation. Reach figures are cumulative team results reported in my supplied résumé, not individual outcomes.'],
-    skills: ['多平台内容运营、品牌表达、活动策划、跨角色沟通与执行。', 'Multi-platform content, brand communication, event planning and collaborative delivery.']
   },
   {
     id: 'tiaozhai', image: 'tiaozhai',
@@ -137,7 +136,7 @@ function portfolio() {
       ['内容与品牌', '短视频 · 多平台运营 · 文创', 'Content & branding', 'Film · Social platforms · Design'],
       ['组织与协作', '学生工作 · 活动执行 · 现场服务', 'Coordination', 'Student leadership · On-site delivery']
     ].map(([zh, subZh, en, subEn]) => `<div class="skill">${choose(zh, en)}<small>${choose(subZh, subEn)}</small></div>`).join('')}</div></div></section>
-    <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map(project => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${image(project.image, translated(project.name))}</div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div>
+    <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map(project => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${image(project.cover ?? project.image, translated(project.name))}</div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div>
     </section>
     <section class="section" id="achievements">
       ${heading('RECOGNITION', choose('个人荣誉', 'Honors & recognition'))}
