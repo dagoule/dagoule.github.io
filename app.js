@@ -113,6 +113,16 @@ const mediaReports = [
 }));
 const translated = value => value[language === 'zh' ? 0 : 1];
 const image = (name, alt, extra = '') => `<img src="assets/${name}.webp" alt="${alt}" loading="lazy" decoding="async" ${extra}>`;
+const mobileArtwork = '(max-width: 680px)';
+const coverName = project => project.cover ?? project.image;
+
+function projectCover(project) {
+  const name = coverName(project);
+  return `<picture>
+    <source media="${mobileArtwork}" srcset="assets/${name}-mobile.webp">
+    ${image(name, translated(project.name))}
+  </picture>`;
+}
 const heading = (label, title, description = '') => `<div class="section-heading"><div><div class="eyebrow">${label}</div><h2>${title}</h2></div>${description ? `<p>${description}</p>` : ''}</div>`;
 function chrome(isEntrance) {
   document.documentElement.lang = choose('zh-CN', 'en');
@@ -136,7 +146,7 @@ function portfolio() {
       ['内容与品牌', '短视频 · 多平台运营 · 文创', 'Content & branding', 'Film · Social platforms · Design'],
       ['组织与协作', '学生工作 · 活动执行 · 现场服务', 'Coordination', 'Student leadership · On-site delivery']
     ].map(([zh, subZh, en, subEn]) => `<div class="skill">${choose(zh, en)}<small>${choose(subZh, subEn)}</small></div>`).join('')}</div></div></section>
-    <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map(project => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${image(project.cover ?? project.image, translated(project.name))}</div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div>
+    <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map(project => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${projectCover(project)}</div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div>
     </section>
     <section class="section" id="achievements">
       ${heading('RECOGNITION', choose('个人荣誉', 'Honors & recognition'))}
@@ -259,12 +269,48 @@ function detail(project) {
   return `<div class="wrap detail"><a class="back-link" href="#projects">← ${choose('返回项目', 'All projects')}</a><div class="detail-header"><div class="eyebrow">0${index+1} / ${translated(project.label)}</div><h1>${translated(project.title)}</h1><p>${translated(project.summary)}</p></div><dl class="detail-meta"><div><dt>${choose('项目', 'PROJECT')}</dt><dd>${translated(project.name)}</dd></div><div><dt>${choose('我的角色', 'MY ROLE')}</dt><dd><strong>${translated(project.role)}</strong></dd></div><div><dt>${choose('时间', 'PERIOD')}</dt><dd>${translated(project.date)}</dd></div></dl>${media}<div class="detail-body"><h2>${choose('从什么问题出发', 'The context')}</h2><p>${translated(project.background)}</p><h2>${choose('我具体做了什么', 'My contribution')}</h2><ul>${translated(project.actions).map(action=>`<li>${action}</li>`).join('')}</ul>${metrics.length?`<div class="metric-row">${metrics.map(([value,zh,en])=>`<div><b>${value}</b><span>${choose(zh,en)}</span></div>`).join('')}</div>`:''}<h2>${choose('成果与佐证', 'Outcomes & evidence')}</h2><p>${translated(project.result)}</p>${photos}${related}${project.id==='matou'?`<blockquote class="quote">${choose('“为我们今后推进乡村文化振兴提供了有益的参考。”','“Provided useful reference for future work on rural cultural revitalization.”')}<p class="fine-print">${choose('— 马头村村民委员会致匠薪团队感谢信（节选）','— Village committee letter to the Jiangxin team (translated excerpt)')}</p></blockquote>${image('matou-team',choose('马头村项目团队记录','Matou project team'))}`:''}<h2>${choose('这段经历沉淀的能力', 'What this experience developed')}</h2><p>${translated(project.skills)}</p><div class="tags">${translated(project.tags).map(tag=>`<span>${tag}</span>`).join('')}</div></div><div class="detail-next"><a href="#projects">← ${choose('全部项目', 'All projects')}</a><a href="#project/${nextProject.id}">${choose('下一段实践', 'Next project')} · ${translated(nextProject.name)} ↗</a></div></div>`;
 }
 function entrance() {
-  return `<section class="countryside-entry" aria-label="${choose('乡野入口', 'Countryside entrance')}">
-    <img class="countryside-art" src="assets/countryside-entrance.webp" fetchpriority="high" alt="${choose('印天乐的卡通形象在乡间小路旁挥手，远处是田野和村庄。','An illustrated Yin Tianle waves beside a path overlooking fields and a village.')}">
+  return `<section class="countryside-entry is-loading" aria-label="${choose('乡野入口', 'Countryside entrance')}">
+    <picture class="countryside-picture">
+      <source media="${mobileArtwork}" srcset="assets/countryside-entrance-mobile.webp">
+      <img class="countryside-art" src="assets/countryside-entrance.webp" fetchpriority="high" alt="${choose('印天乐的卡通形象在乡间小路旁挥手，远处是田野和村庄。','An illustrated Yin Tianle waves beside a path overlooking fields and a village.')}">
+    </picture>
+    <div class="countryside-loader" role="status">
+      <div class="countryside-loader-label">
+        <span>${choose('正在走进乡野…', 'A moment in the countryside…')}</span>
+        <span class="countryside-loader-track" aria-hidden="true"></span>
+      </div>
+    </div>
     <a class="countryside-enter" href="#room">
       <strong>${choose('欢迎来到我的世界', 'Welcome to my world')}</strong>
     </a>
   </section>`;
+}
+
+let projectCoversWarmed = false;
+function warmFeaturedCovers() {
+  if (projectCoversWarmed || navigator.connection?.saveData ||
+      ['slow-2g', '2g'].includes(navigator.connection?.effectiveType)) return;
+  projectCoversWarmed = true;
+  const suffix = matchMedia(mobileArtwork).matches ? '-mobile' : '';
+  for (const project of projects.slice(0, 2)) {
+    const cover = new Image();
+    cover.fetchPriority = 'low';
+    cover.src = `assets/${coverName(project)}${suffix}.webp`;
+  }
+}
+
+async function revealEntrance(stage) {
+  const cover = stage.querySelector('.countryside-art');
+  let timeout;
+  const ready = await Promise.race([
+    cover.decode().then(() => true, () => false),
+    new Promise(resolve => { timeout = setTimeout(() => resolve(false), 4000); })
+  ]);
+  clearTimeout(timeout);
+  if (!stage.isConnected) return;
+  stage.classList.remove('is-loading');
+  stage.querySelector('.countryside-loader').setAttribute('aria-hidden', 'true');
+  if (ready) setTimeout(warmFeaturedCovers, 300);
 }
 
 function render({ preserveScroll = false } = {}) {
@@ -277,6 +323,7 @@ function render({ preserveScroll = false } = {}) {
   document.querySelector('#award-dialog')?.close();
   chrome(isEntrance);
   app.innerHTML = project ? detail(project) : isEntrance ? entrance() : portfolio();
+  if (isEntrance) void revealEntrance(app.firstElementChild);
   if (preserveScroll) {
     window.scrollTo({ top: scroll, behavior: 'instant' });
   } else if (section) {

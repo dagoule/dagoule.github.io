@@ -77,10 +77,13 @@ body, .countryside-enter { font-family: var(--reading-type); }
   background: linear-gradient(#a5d1e6 0 45%, #7ea655 80%, #4d6c37);
 }
 
-.countryside-art {
+.countryside-picture {
   position: absolute;
   inset: 0;
   z-index: -2;
+}
+
+.countryside-art {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -134,6 +137,71 @@ body, .countryside-enter { font-family: var(--reading-type); }
   background: #fff;
   transform: translate(-50%, calc(-100% - 4px));
 }
+
+.countryside-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 16% 6% at 23% 24%, #fffef4 95%, transparent),
+    radial-gradient(ellipse 18% 7% at 77% 17%, #fffef4 95%, transparent),
+    linear-gradient(#a9d8f2 0, #d9f2f7 73%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .32s, visibility .32s;
+}
+.countryside-loader::before {
+  content: '';
+  position: absolute;
+  inset: 60% -20% -36%;
+  border-radius: 59% 63% 0 0;
+  background: #8dc58d;
+  transform: rotate(-6deg);
+}
+.countryside-loader::after {
+  content: '';
+  position: absolute;
+  inset: 72% -25% -42%;
+  border-radius: 66% 54% 0 0;
+  background: #4e8b66;
+  transform: rotate(7deg);
+}
+.countryside-loader-label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: calc(100% - 40px);
+  padding: 18px 24px;
+  border-radius: 18px;
+  background: #f9fdf3;
+  color: #234834;
+  font-weight: 700;
+  text-align: center;
+}
+.countryside-loader-track {
+  width: min(120px, 38vw);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d6e8d9;
+}
+.countryside-loader-track::after {
+  content: '';
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: #488652;
+}
+.is-loading .countryside-loader { opacity: 1; visibility: visible; transition: none; }
+.is-loading .countryside-enter { visibility: hidden; }
+.is-loading .countryside-loader-track::after { animation: countryside-loading 1.25s ease-in-out infinite alternate; }
+@keyframes countryside-loading { to { transform: translateX(122%); } }
 
 .portfolio { padding-bottom: 54px; }
 .portfolio section, .recognition-group { scroll-margin-top: 22px; }
@@ -225,7 +293,8 @@ body, .countryside-enter { font-family: var(--reading-type); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .countryside-enter { transition: none; }
+  .countryside-enter, .countryside-loader { transition: none; }
+  .is-loading .countryside-loader-track::after { animation: none; }
 }
 
 /* Carry the cover's landscape and palette into the reading pages. */
