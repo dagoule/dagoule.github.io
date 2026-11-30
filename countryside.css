@@ -372,11 +372,8 @@ body:not(.countryside-home) .language {
 }
 
 .portfolio .project-image { border-radius: 12px 12px 22px 12px; }
-.portfolio .project-card[href="#project/matou"] .project-image {
-  background: linear-gradient(135deg, #d9e9dc, #ecf5ed);
-}
 .portfolio .project-card[href="#project/matou"] .project-image img {
-  object-fit: contain;
+  object-position: center 81%;
 }
 .portfolio .project-kicker, .portfolio .project-card h3,
 .portfolio .project-card p, .portfolio .project-card .tags {
