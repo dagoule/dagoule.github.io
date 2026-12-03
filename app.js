@@ -238,7 +238,7 @@ function recordCards(type) {
           : `<time>${item.date}</time><span>${choose(item.statusZh, item.statusEn)}</span>`}
       </div>
       <h4>${choose(item.zh, item.en)}</h4>
-      <p>${choose(item.subZh, item.subEn)}</p>
+      ${type === 'media' ? '' : `<p>${choose(item.subZh, item.subEn)}</p>`}
     </div>
   </article>`).join('')}</div>`;
 }
