@@ -322,6 +322,25 @@ async function revealEntrance(stage) {
   if (ready) setTimeout(warmFeaturedCovers, 300);
 }
 
+let revealObserver;
+function animateContent() {
+  revealObserver?.disconnect();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('has-arrived');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: .08 });
+  for (const element of app.querySelectorAll('.section-heading, .project-card, .recognition-group, .contact, .detail-header, .detail-project-photos')) {
+    const rect = element.getBoundingClientRect();
+    if (rect.top < innerHeight && rect.bottom > 0) continue;
+    element.classList.add('will-arrive');
+    revealObserver.observe(element);
+  }
+}
+
 function render({ preserveScroll = false } = {}) {
   const scroll = window.scrollY;
   const route = location.hash.slice(1);
@@ -341,6 +360,7 @@ function render({ preserveScroll = false } = {}) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (!isEntrance && !project) document.getElementById('about')?.focus({ preventScroll: true });
   }
+  animateContent();
 }
 
 app.addEventListener('click', event => {

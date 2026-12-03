@@ -47,13 +47,37 @@
   font-weight: 700;
 }
 .story-origin { border-left: 3px solid #6da67d; padding-left: 16px; }
-.portfolio > section { animation: story-arrive .6s ease-out both; }
+.story-opening { animation: story-arrive .65s ease-out both; }
 @keyframes story-arrive {
   from { opacity: .5; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
+.will-arrive {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.will-arrive.has-arrived { opacity: 1; transform: none; }
+.portfolio .project-card {
+  transition: opacity .65s, transform .35s, box-shadow .35s, background .25s;
+}
+@media (hover: hover) {
+  .portfolio .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px #244f3f25;
+  }
+}
+.countryside-enter { animation: welcome-float 3.8s ease-in-out infinite; }
+.countryside-enter:hover, .countryside-enter:focus-visible { animation-play-state: paused; }
+@keyframes welcome-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+.story-music[aria-pressed="true"] { animation: music-glow 2s ease-in-out infinite alternate; }
+@keyframes music-glow { to { box-shadow: 0 0 0 5px #6da67d26; } }
 @media (prefers-reduced-motion: reduce) {
-  .portfolio > section { animation: none; }
+  .story-opening, .countryside-enter, .story-music[aria-pressed="true"] { animation: none; }
+  .will-arrive, .portfolio .project-card { opacity: 1; transform: none; transition: none; }
 }
 
 :lang(en) {
