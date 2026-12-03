@@ -136,7 +136,13 @@ function chrome(isEntrance) {
 }
 function portfolio() {
   return `<div class="wrap portfolio" id="portfolio">
-    <section class="about-panel" id="about" tabindex="-1">${image('portrait-citrus', choose('印天乐手捧带叶橘子', 'Yin Tianle holding mandarins on leafy branches'), 'class="about-photo about-photo-citrus"')}<div class="about-copy"><div class="eyebrow">ABOUT</div><h2>${choose('个人简介', 'About me')}</h2><p>${choose('我是印天乐，就读于宁波财经学院英语专业。我的兴趣在语言与实际项目的交汇处：用双语影像讲述地方故事，在村庄里做调研，在活动现场协调沟通，也参与品牌从内容到运营的细节。', 'I study English at Ningbo University of Finance & Economics. My interests sit where language meets practice: telling local stories through bilingual film, researching villages, coordinating on site, and contributing to brands through content and operations.')}</p><ul class="profile-facts">
+    <div class="story-opening">
+      <p>${choose('印天乐的成长故事', 'Yin Tianle’s journey')}</p>
+      <h1>${choose('让乡村的故事，<br>被听见，也被看见。', 'Helping local stories<br>be heard and seen.')}</h1>
+      <p>${choose('从一段双语影像，到一次田野访谈，再到一个走进生活的文化项目。', 'From a bilingual film to a field interview, and to cultural projects in everyday life.')}</p>
+      <ol><li>${choose('走进现场', 'In the field')}</li><li>${choose('长出能力', 'Skills through practice')}</li><li>${choose('留下成果', 'Work and evidence')}</li><li>${choose('与人同行', 'A shared journey')}</li></ol>
+    </div>
+    <section class="about-panel" id="about" tabindex="-1">${image('portrait-citrus', choose('印天乐手捧带叶橘子', 'Yin Tianle holding mandarins on leafy branches'), 'class="about-photo about-photo-citrus"')}<div class="about-copy"><div class="eyebrow">ABOUT</div><h2>${choose('从语言出发，走进乡野', 'From language to local life')}</h2><p>${choose('我是印天乐，就读于宁波财经学院英语专业。我的兴趣在语言与实际项目的交汇处：用双语影像讲述地方故事，在村庄里做调研，在活动现场协调沟通，也参与品牌从内容到运营的细节。', 'I study English at Ningbo University of Finance & Economics. My interests sit where language meets practice: telling local stories through bilingual film, researching villages, coordinating on site, and contributing to brands through content and operations.')}</p><p class="story-origin">${choose('在越剧和幼儿园的双语短片里，我学习如何让故事被理解。走进村庄后，我开始倾听居民、接触非遗，再把观察带进市集和品牌运营。语言、调研和执行，逐渐成为同一条路上的能力。', 'Bilingual films taught me to make stories understood. Village visits led me to listening, heritage research, community events and brand operations. Language, research and delivery gradually became parts of the same journey.')}</p><ul class="profile-facts">
         <li>${choose('英语本科', 'BA in English')}</li>
         <li>3.73 / 5.0</li>
         <li>${choose('专业第二','No. 2 in major')}</li>
