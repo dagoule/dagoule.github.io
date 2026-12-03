@@ -141,28 +141,31 @@ function portfolio() {
         <li>3.73 / 5.0</li>
         <li>${choose('专业第二','No. 2 in major')}</li>
       </ul><div class="skills">${[
-      ['双语传播', '英语表达 · 文化语境转译', 'Bilingual communication', 'English · Cultural translation'],
-      ['调研与策划', '访谈 · 资源梳理 · 方案组织', 'Research & planning', 'Interviews · Resources · Proposals'],
-      ['内容与品牌', '短视频 · 多平台运营 · 文创', 'Content & branding', 'Film · Social platforms · Design'],
-      ['组织与协作', '学生工作 · 活动执行 · 现场服务', 'Coordination', 'Student leadership · On-site delivery']
+      ['双语叙事', '越剧：把水袖里的情感讲给海外观众', 'Bilingual storytelling', 'Yue opera · Explaining emotion across languages'],
+      ['影像表达', '龙观乡：用镜头呈现乡野教育', 'Visual communication', 'Longguan · Sharing rural education through film'],
+      ['田野调研', '马头村：从访谈走向文化活化建议', 'Field research', 'Matou · From interviews to cultural proposals'],
+      ['活动运营', '五友集市：让居民亲手体验非遗', 'Event operations', 'Wuyou · Making heritage a hands-on experience'],
+      ['品牌实践', '新鲍村：连接内容、产品与夜市', 'Brand development', 'Xinbao · Connecting content, products and markets'],
+      ['文化创新', '条宅村：从技艺记录走向项目策划', 'Cultural innovation', 'Tiaozhai · From documentation to project planning']
     ].map(([zh, subZh, en, subEn]) => `<div class="skill">${choose(zh, en)}<small>${choose(subZh, subEn)}</small></div>`).join('')}</div></div></section>
-    <section class="section" id="projects">${heading('PROJECTS', choose('项目经历', 'Project experience'))}<div class="project-grid">${projects.map(project => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${projectCover(project)}</div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div>
+    <section class="section" id="projects">${heading('PROJECTS', choose('在现场，找到自己的方向', 'Finding my direction through practice'), choose('六段实践，连接语言、文化与乡村。每走进一个现场，就多学会一种把想法变成行动的方法。', 'Six experiences connect language, culture and local communities. Each place has taught me another way to put an idea into practice.'))}<div class="project-grid">${projects.map(project => `<a class="project-card" href="#project/${project.id}"><div class="project-image">${projectCover(project)}</div><div class="project-kicker">${translated(project.label)}</div><h3>${translated(project.name)}</h3><p>${translated(project.summary)}</p><div class="tags">${translated(project.tags).map(tag => `<span>${tag}</span>`).join('')}</div></a>`).join('')}</div>
     </section>
     <section class="section" id="achievements">
-      ${heading('RECOGNITION', choose('个人荣誉', 'Honors & recognition'))}
+      ${heading('RECOGNITION', choose('让行动留下成果', 'Work that leaves a record'), choose('经历沉淀为论文、创作与知识产权，也在竞赛中接受检验。点击证书，了解这些积累。', 'Research, creative work and intellectual property preserve what I have learned. Competitions offer another test of that work.'))}
       ${[
         ['honors', '竞赛荣誉', 'Competition honors'],
         ['papers', '论文', 'Papers'],
         ['ip', '专利软著', 'Patents & software copyrights'],
         ['copyright', '作品版权登记', 'Artwork copyright registrations'],
-        ['media', '媒体报道', 'Media coverage']
+        ['media', '一起见证成长的伙伴', 'Those who have followed our journey']
       ].map(([type, zh, en]) => `<div class="recognition-group" id="${type}">
         <h3>${choose(zh, en)}</h3>
+        ${type === 'media' ? `<p>${choose('这些平台记录了我和团队走过的现场。感谢他们的关注，让村庄里的故事被更多人听见，也让成长有了同行者。', 'These platforms document the work my teams and I have done, helping local stories reach more people. Thank you for following our journey.')}</p>` : ''}
         ${recordCards(type)}
       </div>`).join('')}
     </section>
     <section class="contact" id="contact">
-      <div><div class="eyebrow">CONTACT</div><h2>${choose('联系方式', 'Contact')}</h2></div>
+      <div><div class="eyebrow">CONTACT</div><h2>${choose('期待在未来，与你相遇', 'I look forward to meeting you')}</h2><p>${choose('谢谢你走进我的世界。如果你也关心乡村、文化与传播，欢迎来信，一起讨论下一段实践。', 'Thank you for visiting my world. If you share an interest in communities, culture and communication, let’s talk about what we could do next.')}</p></div>
       <a class="email" href="mailto:Yintianle2005@outlook.com">Yintianle2005@outlook.com</a>
     </section>
   </div>`;
